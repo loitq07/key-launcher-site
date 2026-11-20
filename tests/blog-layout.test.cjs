@@ -3,7 +3,7 @@ const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 
-const slugs = ['best-minimalist-phone-alternative', 'key-launcher-vs-niagara-launcher', 'turn-android-into-dumb-phone', 'best-android-launcher-for-adhd'];
+const slugs = ['best-minimalist-phone-alternative', 'key-launcher-vs-niagara-launcher', 'turn-android-into-dumb-phone', 'best-android-launcher-for-adhd', 'hide-apps-on-android', 't9-launcher-android', 'niagara-launcher-alternative'];
 const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
 
 // Check the authored hierarchy before a browser silently repairs invalid HTML.

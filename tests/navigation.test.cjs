@@ -7,7 +7,7 @@ const { pages, renderNavigation } = require('../scripts/generate-navigation.cjs'
 const root = path.resolve(__dirname, '..');
 
 test('all public HTML pages use the shared navigation template', () => {
-    assert.equal(pages().length, 14);
+    assert.equal(pages().length, 20);
     for (const file of pages()) {
         const source = fs.readFileSync(path.join(root, file), 'utf8');
         const header = source.match(/<!-- SITE_NAVIGATION_START -->\n([\s\S]*?)\n<!-- SITE_NAVIGATION_END -->/);

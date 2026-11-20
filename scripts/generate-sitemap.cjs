@@ -106,17 +106,37 @@ function generateSitemap() {
   xml += '    <priority>0.8</priority>\n';
   xml += '  </url>\n';
 
-  // 5. Blog Index & Editorial Guides (Temporarily hidden for review)
-  /*
+  // 5. Blog Index & Articles (EN + VI)
   const BLOG_ARTICLES = [
     '/blog/best-minimalist-phone-alternative',
     '/blog/key-launcher-vs-niagara-launcher',
     '/blog/turn-android-into-dumb-phone',
-    '/blog/best-android-launcher-for-adhd'
+    '/blog/best-android-launcher-for-adhd',
+    '/blog/hide-apps-on-android',
+    '/blog/t9-launcher-android',
+    '/blog/niagara-launcher-alternative'
   ];
-  */
+  const BLOG_ROUTES = ['/blog', ...BLOG_ARTICLES];
+  let blogUrlCount = 0;
+  for (const route of BLOG_ROUTES) {
+    const enLoc = `${BASE_URL}${route}`;
+    const viLoc = `${BASE_URL}/blog/vi${route.slice('/blog'.length)}`;
+    for (const pair of [['en', enLoc], ['vi', viLoc]]) {
+      const pageLoc = pair[1];
+      xml += '  <url>\n';
+      xml += `    <loc>${pageLoc}</loc>\n`;
+      xml += `    <lastmod>${today}</lastmod>\n`;
+      xml += '    <changefreq>weekly</changefreq>\n';
+      xml += `    <priority>${route === '/blog' ? '0.8' : '0.7'}</priority>\n`;
+      xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${enLoc}" />\n`;
+      xml += `    <xhtml:link rel="alternate" hreflang="en" href="${enLoc}" />\n`;
+      xml += `    <xhtml:link rel="alternate" hreflang="vi" href="${viLoc}" />\n`;
+      xml += '  </url>\n';
+      blogUrlCount++;
+    }
+  }
 
-  // 5. Help Center (55 routes x 14 locales = 770 URLs)
+  // 6. Help Center (55 routes x 14 locales = 770 URLs)
   for (const route of HELP_ROUTES) {
     const isRoot = route === '';
     const priority = isRoot ? '0.9' : '0.8';
@@ -147,7 +167,7 @@ function generateSitemap() {
   xml += '</urlset>\n';
 
   fs.writeFileSync(outputFile, xml, 'utf8');
-  console.log(`Generated ${outputFile} with 4 root URLs + ${HELP_ROUTES.length * ALL_LOCALES.length} Help Center URLs (${4 + HELP_ROUTES.length * ALL_LOCALES.length} total).`);
+  console.log(`Generated ${outputFile} with 4 root URLs + ${blogUrlCount} Blog URLs + ${HELP_ROUTES.length * ALL_LOCALES.length} Help Center URLs (${4 + blogUrlCount + HELP_ROUTES.length * ALL_LOCALES.length} total).`);
 }
 
 generateSitemap();
