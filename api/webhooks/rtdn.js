@@ -470,7 +470,7 @@ async function sendTelegram(text) {
 function buildTestMessage(notification) {
   return (
     '✅ [TEST] RTDN đã kết nối.\n' +
-    `App: ${notification.packageName || 'không rõ'}\n` +
+    `App: ${appName(notification.packageName)}\n` +
     `Lúc: ${formatTime(notification.eventTimeMillis)}\n` +
     'Đây là tin test từ Play Console, không phải đơn thật.'
   );
