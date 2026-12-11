@@ -51,13 +51,26 @@ const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const JWKS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
 const GOOGLE_ISSUERS = new Set(['https://accounts.google.com', 'accounts.google.com']);
 
-// Key Launcher packages. RTDN must be enabled separately for EACH app in
-// Play Console (free and pro are separate Play apps), both pointing at the
-// same Pub/Sub topic.
+// Key Launcher + Quiet Words packages. RTDN must be enabled separately
+// for EACH app in Play Console, all pointing at the same Pub/Sub topic.
 const PACKAGES = new Set([
   'com.loitran.minimalt9launcher.free',
   'com.loitran.minimalt9launcher.pro',
+  'com.lousifytech.quietwords',
 ]);
+
+// Friendly app names for the DM, so one glance tells which app an order
+// belongs to (the topic is shared, and voided/chargeback DMs carry no
+// product name).
+const APP_NAMES = {
+  'com.loitran.minimalt9launcher.free': 'Key Launcher',
+  'com.loitran.minimalt9launcher.pro': 'Key Launcher',
+  'com.lousifytech.quietwords': 'Quiet Words',
+};
+
+function appName(packageName) {
+  return APP_NAMES[packageName] || packageName || 'không rõ';
+}
 
 // Friendly names only — NEVER prices. Play prices differ by country, so a
 // fixed USD table would show the wrong amount for non-US buyers. The DM
@@ -67,6 +80,7 @@ const PRODUCTS = [
   { match: 'minimal_t9_pro_lifetime', name: 'Pro Lifetime' },
   { match: 'minimal_t9_pro_yearly', name: 'Pro Yearly' },
   { match: 'minimal_t9_pro_monthly', name: 'Pro Monthly' },
+  { match: 'quiet_words_pro_lifetime', name: 'Quiet Words Pro Lifetime' },
 ];
 
 const SUBSCRIPTION_TYPES = {
@@ -462,9 +476,10 @@ function buildTestMessage(notification) {
   );
 }
 
-function buildOrderMessage({ head, name, priceText, orderId, regionCode, timeMs, messageId, note }) {
+function buildOrderMessage({ head, name, app, priceText, orderId, regionCode, timeMs, messageId, note }) {
   const lines = [
     `${head}: ${name}`,
+    `App: ${app || 'không rõ'}`,
     `Giá: ${priceText}`,
     `Lúc: ${formatTime(timeMs)}`,
   ];
@@ -518,8 +533,8 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: 'Missing packageName' });
   }
 
-  // 3. Ignore other apps' notifications (both Key Launcher packages share
-  //    one topic; anything else is a misconfiguration, not an error).
+  // 3. Ignore other apps' notifications (all covered apps share one topic;
+  //    anything else is a misconfiguration, not an error).
   if (!PACKAGES.has(notification.packageName)) {
     console.log(`[rtdn] Ignored package ${notification.packageName} messageId=${messageId}`);
     return res.status(200).json({ ok: true, ignored: 'package' });
@@ -581,6 +596,7 @@ module.exports = async (req, res) => {
       await sendTelegram(
         buildOrderMessage({
           head: heads[info.alert],
+          app: appName(notification.packageName),
           name: `${name} · ${info.label}`,
           priceText,
           orderId: resolved && resolved.orderId,
@@ -601,6 +617,7 @@ module.exports = async (req, res) => {
         await sendTelegram(
           buildOrderMessage({
             head: '⚠️ Hủy đơn',
+            app: appName(notification.packageName),
             name: productName(n.sku),
             priceText: 'không thu tiền',
             orderId: null,
@@ -648,6 +665,7 @@ module.exports = async (req, res) => {
       await sendTelegram(
         buildOrderMessage({
           head: '💰 Đơn mới',
+          app: appName(notification.packageName),
           name: `${productName(n.sku)} · mua một lần`,
           priceText,
           orderId: resolved && resolved.orderId,
@@ -677,6 +695,7 @@ module.exports = async (req, res) => {
       await sendTelegram(
         buildOrderMessage({
           head: '⚠️ Hoàn tiền',
+          app: appName(notification.packageName),
           name: `${kind} bị void`,
           priceText: amountText ? `${amountText} (${refund})` : refund,
           orderId: n.orderId || null,
@@ -694,6 +713,7 @@ module.exports = async (req, res) => {
       const n = notification.pendingRefundReviewNotification;
       await sendTelegram(
         '⚠️ Chargeback cần xem xét trong 24h\n' +
+          `App: ${appName(notification.packageName)}\n` +
           `Mã đơn: ${n.orderId || 'không rõ'}\n` +
           `Lúc: ${formatTime(timeMs)}\n` +
           `Mã tin: ${messageId || 'không rõ'}\n` +
