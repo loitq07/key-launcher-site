@@ -1,4 +1,4 @@
-// api/webhooks/rtdn.cjs — Google Play RTDN (Pub/Sub push) -> Telegram DM
+// api/webhooks/rtdn.js — Google Play RTDN (Pub/Sub push) -> Telegram DM
 // Drop-in draft for the keylauncher.app Vercel project (team loitq07).
 // NOT deployed, NOT tested live. See README.md in this folder.
 //
