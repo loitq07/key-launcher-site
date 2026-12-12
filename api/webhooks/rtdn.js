@@ -137,6 +137,46 @@ function formatMoney(amount, currency) {
   }
 }
 
+// USD conversion for the DM (Lợi, 2026-12-12). The exact charged amount
+// in the buyer's currency stays first; the USD figure in parentheses is
+// an approximation for quick mental accounting, from a free daily rate
+// (open.er-api.com, no key, 160+ currencies). Cached per warm instance.
+// Any failure just shows the original amount alone — a missing
+// conversion must never block the alert itself.
+let fxCache = null; // { rates, fetchedAt }
+const FX_TTL_MS = 6 * 60 * 60 * 1000;
+
+async function usdRate(currency) {
+  // units of `currency` per 1 USD
+  if (!fxCache || Date.now() - fxCache.fetchedAt > FX_TTL_MS) {
+    const res = await fetch('https://open.er-api.com/v6/latest/USD', {
+      signal: AbortSignal.timeout(5000),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || data.result !== 'success' || !data.rates) {
+      throw new Error(`FX lookup failed: HTTP ${res.status}`);
+    }
+    fxCache = { rates: data.rates, fetchedAt: Date.now() };
+  }
+  return fxCache.rates[currency] || null;
+}
+
+async function formatMoneyWithUsd(amount, currency) {
+  const base = formatMoney(amount, currency);
+  if (base === null) return null;
+  const code = String(currency || 'USD').toUpperCase();
+  if (code === 'USD' || !(Number(amount) > 0)) return base;
+  try {
+    const rate = await usdRate(code);
+    if (!rate) return base;
+    const usd = formatMoney(Number(amount) / rate, 'USD');
+    return usd ? `${base} (≈ ${usd})` : base;
+  } catch (err) {
+    console.error('[rtdn] USD conversion failed:', err.message);
+    return base;
+  }
+}
+
 function formatTime(ms) {
   if (!ms) return 'không rõ thời gian';
   try {
@@ -580,7 +620,7 @@ module.exports = async (req, res) => {
       // which would be wrong for buyers outside the US.
       const priceText =
         resolved && resolved.price !== null && resolved.price !== undefined
-          ? formatMoney(resolved.price, resolved.currency) || 'chưa lấy được giá'
+          ? (await formatMoneyWithUsd(resolved.price, resolved.currency)) || 'chưa lấy được giá'
           : 'chưa lấy được giá';
       const heads = { new: '💰 Đơn mới', renewal: '🔁 Gia hạn', cancel: '⚠️ Hủy / hết hạn' };
       const note = [
@@ -651,7 +691,7 @@ module.exports = async (req, res) => {
       // order id from products.get) — never a fixed list price.
       const priceText =
         resolved && resolved.chargedPrice !== null && resolved.chargedPrice !== undefined
-          ? formatMoney(resolved.chargedPrice, resolved.chargedCurrency) || 'chưa lấy được giá'
+          ? (await formatMoneyWithUsd(resolved.chargedPrice, resolved.chargedCurrency)) || 'chưa lấy được giá'
           : 'chưa lấy được giá';
       const note = [
         resolved && resolved.testPurchase ? 'Ghi chú: đơn test (license tester).' : null,
@@ -688,7 +728,7 @@ module.exports = async (req, res) => {
       let amountText = null;
       try {
         const charged = await resolveOrderTotal(notification.packageName, n.orderId, null);
-        if (charged) amountText = formatMoney(charged.amount, charged.currency);
+        if (charged) amountText = await formatMoneyWithUsd(charged.amount, charged.currency);
       } catch (err) {
         console.error('[rtdn] orders.get lookup failed (voided):', err.message);
       }
