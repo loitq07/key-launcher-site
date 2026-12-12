@@ -412,7 +412,36 @@ async function resolveOrderTotal(packageName, orderId, productId) {
   if (!money) return null;
   const amount = moneyToNumber(money);
   if (amount === null || !money.currencyCode) return null;
-  return { amount, currency: money.currencyCode };
+  const firstItem = items[0] || {};
+  return { amount, currency: money.currencyCode, productId: firstItem.productId || null };
+}
+
+// Best-effort buyer country for notifications that don't resolve the
+// purchase themselves (one-time canceled, voided). Subscription tokens
+// resolve directly; one-time needs the product id, which for voided
+// purchases comes from the order's line item. Any failure returns null
+// and the DM simply omits the country line.
+async function resolveRegionCode(packageName, { productType, sku, purchaseToken }) {
+  try {
+    if (productType === 1 && purchaseToken) {
+      const sub = await playGet(
+        `/applications/${encodeURIComponent(packageName)}` +
+          `/purchases/subscriptionsv2/tokens/${encodeURIComponent(purchaseToken)}`,
+      );
+      return sub.regionCode || null;
+    }
+    if (sku && purchaseToken) {
+      const p = await playGet(
+        `/applications/${encodeURIComponent(packageName)}` +
+          `/purchases/products/${encodeURIComponent(sku)}` +
+          `/tokens/${encodeURIComponent(purchaseToken)}`,
+      );
+      return p.regionCode || null;
+    }
+  } catch (err) {
+    console.error('[rtdn] region lookup failed:', err.message);
+  }
+  return null;
 }
 
 // Resolve a subscription purchase: product id + order id + the ACTUAL
@@ -516,6 +545,22 @@ function buildTestMessage(notification) {
   );
 }
 
+// Full country name in Vietnamese for the DM (Lợi, 2026-12-13: a bare
+// currency or 2-letter code often doesn't say which country paid).
+// Intl.DisplayNames is built into Node — no dependency, no lookup table.
+let regionNames = null;
+function countryName(regionCode) {
+  const code = String(regionCode || '').toUpperCase();
+  if (!code) return null;
+  try {
+    if (!regionNames) regionNames = new Intl.DisplayNames(['vi'], { type: 'region' });
+    const name = regionNames.of(code);
+    return name && name !== code ? `${name} (${code})` : code;
+  } catch (_) {
+    return code;
+  }
+}
+
 function buildOrderMessage({ head, name, app, priceText, orderId, regionCode, timeMs, messageId, note }) {
   const lines = [
     `${head}: ${name}`,
@@ -524,7 +569,7 @@ function buildOrderMessage({ head, name, app, priceText, orderId, regionCode, ti
     `Lúc: ${formatTime(timeMs)}`,
   ];
   if (orderId) lines.push(`Mã đơn: ${orderId}`);
-  if (regionCode) lines.push(`Quốc gia: ${regionCode}`);
+  if (regionCode) lines.push(`Quốc gia: ${countryName(regionCode)}`);
   if (note) lines.push(note);
   if (messageId) lines.push(`Mã tin: ${messageId}`);
   return lines.join('\n');
@@ -661,7 +706,11 @@ module.exports = async (req, res) => {
             name: productName(n.sku),
             priceText: 'không thu tiền',
             orderId: null,
-            regionCode: null,
+            regionCode: await resolveRegionCode(notification.packageName, {
+              productType: 2,
+              sku: n.sku,
+              purchaseToken: n.purchaseToken,
+            }),
             timeMs,
             messageId,
             note: null,
@@ -726,8 +775,9 @@ module.exports = async (req, res) => {
       // Best-effort: show the actual refunded amount from orders.get; if
       // that lookup fails, fall back to the refund type alone.
       let amountText = null;
+      let charged = null;
       try {
-        const charged = await resolveOrderTotal(notification.packageName, n.orderId, null);
+        charged = await resolveOrderTotal(notification.packageName, n.orderId, null);
         if (charged) amountText = await formatMoneyWithUsd(charged.amount, charged.currency);
       } catch (err) {
         console.error('[rtdn] orders.get lookup failed (voided):', err.message);
@@ -739,7 +789,11 @@ module.exports = async (req, res) => {
           name: `${kind} bị void`,
           priceText: amountText ? `${amountText} (${refund})` : refund,
           orderId: n.orderId || null,
-          regionCode: null,
+          regionCode: await resolveRegionCode(notification.packageName, {
+            productType: n.productType,
+            sku: charged && charged.productId,
+            purchaseToken: n.purchaseToken,
+          }),
           timeMs,
           messageId,
           note: null,
