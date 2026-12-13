@@ -58,6 +58,7 @@ const KEY_LAUNCHER_CONTENT = {
         articles: [
             {
                 source: "Never Open",
+                logo: "assets/logo_never_open.png",
                 title: "I thought Niagara Launcher was the last minimalist launcher I'd ever need until this app took over",
                 quote: "Key Launcher strikes almost a perfect balance between minimalism and customizability.",
                 url: "https://neveropen.tech/i-thought-niagara-launcher-was-the-last-minimalist-launcher-i-d-ever-need-until-this-app-took-over/"
@@ -71,12 +72,14 @@ const KEY_LAUNCHER_CONTENT = {
             },
             {
                 source: "SlashGear",
+                logo: "assets/logo_slashgear.svg",
                 title: "9 Free Android Apps Most Users Are Missing Out On",
                 quote: "Key Launcher brings that habit back, and it is more useful than it sounds. Instead of a page full of icons, you get a numpad where you tap digits to open the app you want to open.",
                 url: "https://www.slashgear.com/2326684/underrated-free-android-apps-users-miss-out-on/"
             },
             {
                 source: "MrKjee",
+                logo: "assets/logo_mrkjee.png",
                 title: "Best New Free Android Apps of 2026 You Probably Missed",
                 quote: "Key Launcher is the most unusual home-screen idea of 2026. Type two or three digits that match the letters of an app's name and the app appears instantly.",
                 url: "https://www.mrkjee.com/2026/11/best-new-free-android-apps-of-2026-you-probably.html"

@@ -28,6 +28,30 @@ function renderArticleLogo(article) {
             <img src="assets/logo_MakeUseOf_dark.svg" alt="${article.source}" class="h-5 object-contain opacity-90 hidden dark:block">
         `;
     }
+    // Never Open's wordmark carries a red hood mark and a tagline line, so it
+    // needs light/dark pairs (dark:invert would turn the red cyan) and h-5
+    // for the tagline to stay legible, like MakeUseOf above.
+    if (article.logo.includes('logo_never_open')) {
+        return `
+            <img src="assets/logo_never_open.png" alt="${article.source}" class="h-5 object-contain opacity-90 dark:hidden">
+            <img src="assets/logo_never_open_dark.png" alt="${article.source}" class="h-5 object-contain opacity-90 hidden dark:block">
+        `;
+    }
+    // SlashGear's official wordmark is white-on-dark; the light file is the
+    // same artwork in near-black for light cards.
+    if (article.logo.includes('logo_slashgear')) {
+        return `
+            <img src="assets/logo_slashgear.svg" alt="${article.source}" class="h-3.5 object-contain opacity-75 dark:hidden">
+            <img src="assets/logo_slashgear_dark.svg" alt="${article.source}" class="h-3.5 object-contain opacity-90 hidden dark:block">
+        `;
+    }
+    // MrKjee's logo is a circular colour badge; it reads on both card
+    // backgrounds as-is and needs more height than a wordmark.
+    if (article.logo.includes('logo_mrkjee')) {
+        return `
+            <img src="assets/logo_mrkjee.png" alt="${article.source}" class="h-8 w-8 rounded-full object-contain">
+        `;
+    }
     return `
         <img src="${article.logo}" alt="${article.source}" class="h-3.5 object-contain opacity-75 dark:invert dark:opacity-90">
     `;
