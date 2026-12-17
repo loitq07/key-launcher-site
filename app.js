@@ -28,13 +28,13 @@ function renderArticleLogo(article) {
             <img src="assets/logo_MakeUseOf_dark.svg" alt="${article.source}" class="h-5 object-contain opacity-90 hidden dark:block">
         `;
     }
-    // Never Open's wordmark carries a red hood mark and a tagline line, so it
-    // needs light/dark pairs (dark:invert would turn the red cyan) and h-5
-    // for the tagline to stay legible, like MakeUseOf above.
-    if (article.logo.includes('logo_never_open')) {
+    // Android Police's lockup stacks "Android / Police" beside a red mark,
+    // so it needs light/dark pairs (dark:invert would turn the red cyan)
+    // and h-5 for the stacked wordmark to stay legible, like MakeUseOf.
+    if (article.logo.includes('logo_android_police')) {
         return `
-            <img src="assets/logo_never_open.png" alt="${article.source}" class="h-5 object-contain opacity-90 dark:hidden">
-            <img src="assets/logo_never_open_dark.png" alt="${article.source}" class="h-5 object-contain opacity-90 hidden dark:block">
+            <img src="assets/logo_android_police.png" alt="${article.source}" class="h-5 object-contain opacity-90 dark:hidden">
+            <img src="assets/logo_android_police_dark.png" alt="${article.source}" class="h-5 object-contain opacity-90 hidden dark:block">
         `;
     }
     // SlashGear's official wordmark is white-on-dark; the light file is the

@@ -57,11 +57,11 @@ const KEY_LAUNCHER_CONTENT = {
         subtitle: "See what tech journalists and creators are saying about Key Launcher's minimalist approach.",
         articles: [
             {
-                source: "Never Open",
-                logo: "assets/logo_never_open.png",
+                source: "Android Police",
+                logo: "assets/logo_android_police.png",
                 title: "I thought Niagara Launcher was the last minimalist launcher I'd ever need until this app took over",
                 quote: "Key Launcher strikes almost a perfect balance between minimalism and customizability.",
-                url: "https://neveropen.tech/i-thought-niagara-launcher-was-the-last-minimalist-launcher-i-d-ever-need-until-this-app-took-over/"
+                url: "https://www.androidpolice.com/i-thought-niagara-was-the-last-minimalist-launcher-id-ever-need/"
             },
             {
                 source: "Android Authority",
