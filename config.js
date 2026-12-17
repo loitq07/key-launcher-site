@@ -263,7 +263,7 @@ const KEY_LAUNCHER_CONTENT = {
                     { name: "8 pinned items, 3 widgets per Widget Center & 2 Stack widgets", included: true },
                     { name: "3 Super Shortcuts", included: true },
                     { name: "1 Private Vault item & 1 App Limit", included: true },
-                    { name: "In-app trial of Pro features; see terms in the app", included: true },
+                    { name: "14-day trial of all Pro features for new installs", included: true },
                     { name: "Notification Dots, Quick Actions & Home swipe gestures", included: true }
                 ]
             },
@@ -571,7 +571,7 @@ const KEY_LAUNCHER_CONTENT = {
             { question: "Does Key Launcher support custom icon packs and wallpapers?", answer: "Yes. Key Launcher provides full support for custom icon packs, system colors, and various typography choices. You can customize the look of individual icons, set auto-wallpaper changes, and use your favorite fonts. Some advanced visual customizations are part of the optional PRO plan." },
             { question: "Will Key Launcher drain my battery?", answer: "Battery use depends on your setup. An always-on Focus clock, live widgets, weather refresh and other active features can increase power use. Adjust these features in Settings to suit your device." },
             { question: "What messaging and calling integrations are supported?", answer: "The launcher supports instant dialing and messaging. By typing contacts or numbers, you can directly launch phone calls, SMS, or open chat apps like WhatsApp, Zalo, and Viber to contact people instantly without navigating through different contact lists." },
-            { question: "Can I try the PRO features before purchasing?", answer: "Yes. You can try Pro features in the app before upgrading. Check the app for your trial duration and terms; existing installations may keep earlier trial terms. Liquid Glass has a separate 14-day trial from first activation, then requires Pro with no grace period. Pro is available as a yearly subscription or a lifetime purchase." },
+            { question: "Can I try the PRO features before purchasing?", answer: "Yes. New installs normally get a 14-day trial of all Pro features, followed by 7 days of grace. Existing installations may keep earlier trial terms. Liquid Glass has a separate 14-day trial from first activation, then requires Pro with no grace period. Pro is available as a yearly subscription or a lifetime purchase." },
             { question: "How do I switch between T9 and QWERTY?", answer: "Open Settings → Keyboard → Keyboard type. Choose T9 or QWERTY; QWERTY also offers Standard, BlackBerry, QWERTZ and AZERTY layouts. Both use the same app search engine." },
             { question: "Is Swipe Typing ready to use?", answer: "Swipe Typing is available in Beta on T9 and QWERTY. Glide across the keys to search; accuracy depends on the selected input language and query. You can continue using ordinary taps whenever you prefer." },
             { question: "How do Multiple Private Vaults work?", answer: "Create separate vaults for apps, contacts and shortcuts, each with its own passcode. Free includes one vault item; additional vaults and unlimited items are available with Pro or the in-app trial. Vaults hide items inside the launcher; they do not encrypt another app’s data or create a separate Android profile." },
