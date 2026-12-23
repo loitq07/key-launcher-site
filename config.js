@@ -29,9 +29,12 @@ const KEY_LAUNCHER_CONTENT = {
     // Hero Section
     hero: {
         badgeText: "Key Launcher 2.0",
-        titleLine1: "Everything starts",
-        titleLine2: "with a key.",
-        description: "Launch apps with T9 or QWERTY, try Swipe Typing (Beta), and make room for focus. Customize your home screen, organize private spaces, and turn your phone into a Pomodoro desk clock.",
+        titleLine1: "Open any app",
+        titleLine2: "in 2 keys.",
+        description: "The T9 & QWERTY home screen for Android. Fast, minimal, and ad-free — free core with a 14-day Pro trial.",
+        pressQuote: "\"One of the slickest Android launchers I’ve used in years\"",
+        pressQuoteSource: "Android Authority",
+        pressQuoteUrl: "https://www.androidauthority.com/key-launcher-android-launcher-3658970/",
         demoText: "Watch the 2.0 demo",
         demoEmbedUrl: "https://www.youtube-nocookie.com/embed/eomHRqCAvow",
         demoTitle: "Key Launcher 2.0 demo",
@@ -44,7 +47,7 @@ const KEY_LAUNCHER_CONTENT = {
         screenshots: ["assets/hero_1.webp","assets/hero_2.webp","assets/hero_3.webp","assets/hero_4.webp","assets/hero_5.webp","assets/hero_6.webp","assets/hero_7.webp","assets/hero_8.webp"],
         rating: {
             stars: 4.7,
-            reviewsCount: "100+ reviews",
+            reviewsCount: "310+ ratings · 10K+ downloads",
             label: "4.7/5 on Google Play"
         },
         valueProps: ["T9 & QWERTY search", "Swipe Typing (Beta)", "Free core · Ad-free"]
@@ -145,16 +148,16 @@ const KEY_LAUNCHER_CONTENT = {
             { id: "appearance", title: "Liquid Glass & Personalization", description: "Refract your wallpaper with Liquid Glass on Android 13+. Try it free for 14 days from first activation, then continue with Pro. Other advanced effects follow the general Pro trial.", image: "assets/screenshots/4_glass.webp", imageAlt: "Glass & Personalization", badge: "New in 2.0" },
             { id: "widgets", title: "Widget Center & Stack", description: "Keep widgets in a dedicated panel, or swipe through a shared Stack on Home and in Notification Center.", image: "assets/screenshots/6_widgets.webp", imageAlt: "Widget Center & Stack", badge: "" },
             { id: "shortcuts", title: "Super Shortcuts", description: "Assign apps, contacts and actions to memorable number or letter keys. Your everyday shortcuts, close at hand.", image: "assets/screenshots/5_shortcuts.webp", imageAlt: "Super Shortcuts", badge: "" },
-            { id: "focus", title: "Super Focus", description: "Turn your phone into a desk clock with Pomodoro, music controls and your calendar within reach.", image: "assets/screenshots/8_focus.webp", imageAlt: "Super Focus", badge: "" },
+            { id: "focus", title: "Super Focus", description: "Turn your phone into a desk clock with Pomodoro, music controls and your calendar within reach. Focus Mode is a Pro feature (14-day free trial).", image: "assets/screenshots/8_focus.webp", imageAlt: "Super Focus", badge: "Pro" },
             { id: "devices", title: "Foldables & Physical Keys", description: "Use different keyboards on inner and cover screens, split Home and panels, or search with a physical keyboard.", image: "assets/screenshots/2_devices.webp", imageAlt: "Foldables & Physical Keys", badge: "" }
         ]
     },
 
     // Focus Mode Highlight Section
     focusMode: {
-        badgeText: "Super Focus",
+        badgeText: "Super Focus · Pro",
         title: "A desk clock. A little more focus.",
-        description: "Settle into a Pomodoro session with a desk clock, music controls and your agenda. Optional automatic Do Not Disturb uses Android’s priority rules when permission is granted; allowed calls and alerts follow your system settings.",
+        description: "Settle into a Pomodoro session with a desk clock, music controls and your agenda. Optional automatic Do Not Disturb uses Android’s priority rules when permission is granted; allowed calls and alerts follow your system settings. Focus Mode is a Pro feature (try it free for 14 days).",
         image: "assets/focus_mode.webm",
         bullets: [
             {
@@ -194,7 +197,7 @@ const KEY_LAUNCHER_CONTENT = {
     compare: {
         badgeText: "Side-by-Side Comparison",
         title: "Choose the approach that fits you",
-        subtitle: "Compare navigation, focus tools and purchase options using each launcher’s official information.",
+        subtitle: "See how Key Launcher’s 2-tap keypad, privacy, and one-time Pro option stack up against popular minimalist launchers.",
         featureHeader: "Feature",
         topBadge: "2.0",
         mobileLabel: "Compare with:",
@@ -202,12 +205,12 @@ const KEY_LAUNCHER_CONTENT = {
         allTab: "All",
         scrollHint: "Swipe horizontally to see all columns",
         rows: [
-            { name: "App access", desc: "How you reach your apps", keyLauncher: "T9 & QWERTY keypad", niagara: "Wave alphabet", minimalistPhone: "Text-based app list", olauncher: "Text-based home" },
-            { name: "Focus tools", desc: "Different ways to reduce distractions", keyLauncher: "Pomodoro desk clock", niagara: "Usage Breaker (Pro)", minimalistPhone: "App blocking & launch delays", olauncher: "Minimal home screen" },
-            { name: "Customization", desc: "Ways to shape the home screen", keyLauncher: "Glass, fonts & touch effects", niagara: "Themes, icons & fonts (Pro)", minimalistPhone: "Monochrome mode", olauncher: "Text & wallpapers" },
-            { name: "Organization", desc: "Keep useful things within reach", keyLauncher: "Vaults, Widget Center & Stack", niagara: "Pop-up folders & widget stacks (Pro)", minimalistPhone: "Hide apps & notifications", olauncher: "Hide unused apps" },
-            { name: "Privacy details", desc: "Read how each app handles data", keyLauncher: "<a class=\"underline underline-offset-2\" href=\"/privacy-policy\">Local search; see policy</a>", niagara: "<a class=\"underline underline-offset-2\" href=\"https://niagaralauncher.com/privacy-policy/\" target=\"_blank\" rel=\"noopener noreferrer\">See privacy policy</a>", minimalistPhone: "<a class=\"underline underline-offset-2\" href=\"https://www.minimalistphone.com/privacy-policy\" target=\"_blank\" rel=\"noopener noreferrer\">See privacy policy</a>", olauncher: "<a class=\"underline underline-offset-2\" href=\"https://pages.flycricket.io/olauncher/privacy.html\" target=\"_blank\" rel=\"noopener noreferrer\">See privacy policy</a>" },
-            { name: "Pricing model", desc: "Plans and regional prices are shown by each provider", niagara: "Free + yearly / lifetime Pro", minimalistPhone: "Monthly / annual / one-time", olauncher: "Free & open source", keyLauncherMain: "Free core", keyLauncherSub: "Yearly or lifetime Pro" }
+            { name: "App access", desc: "How you reach your apps", keyLauncher: "2-tap T9 & QWERTY keypad", niagara: "Wave alphabet", minimalistPhone: "Text-based app list", olauncher: "Text-based home" },
+            { name: "Focus tools", desc: "Different ways to reduce distractions", keyLauncher: "Pomodoro desk clock + Auto DND (Pro)", niagara: "Usage Breaker (Pro)", minimalistPhone: "App blocking & launch delays", olauncher: "Minimal home screen" },
+            { name: "Customization", desc: "Ways to shape the home screen", keyLauncher: "Liquid Glass, custom fonts & 3D effects", niagara: "Themes, icons & fonts (Pro)", minimalistPhone: "Monochrome mode", olauncher: "Text & wallpapers" },
+            { name: "Organization", desc: "Keep useful things within reach", keyLauncher: "Multiple Private Vaults, Widget Center & Stack", niagara: "Pop-up folders & widget stacks (Pro)", minimalistPhone: "Hide apps & notifications", olauncher: "Hide unused apps" },
+            { name: "Privacy details", desc: "Read how each app handles data", keyLauncher: "On-device search · Zero ads (<a class=\"underline underline-offset-2\" href=\"/privacy-policy\">Policy</a>)", niagara: "<a class=\"underline underline-offset-2\" href=\"https://niagaralauncher.com/privacy-policy/\" target=\"_blank\" rel=\"noopener noreferrer\">See privacy policy</a>", minimalistPhone: "<a class=\"underline underline-offset-2\" href=\"https://www.minimalistphone.com/privacy-policy\" target=\"_blank\" rel=\"noopener noreferrer\">See privacy policy</a>", olauncher: "<a class=\"underline underline-offset-2\" href=\"https://pages.flycricket.io/olauncher/privacy.html\" target=\"_blank\" rel=\"noopener noreferrer\">See privacy policy</a>" },
+            { name: "Pricing model", desc: "Plans and regional prices are shown by each provider", niagara: "Free + yearly / lifetime Pro", minimalistPhone: "Monthly / annual / one-time", olauncher: "Free & open source", keyLauncherMain: "Free core · No ads", keyLauncherSub: "14-day Pro trial · Yearly or Lifetime" }
         ]
     },
 
@@ -239,7 +242,7 @@ const KEY_LAUNCHER_CONTENT = {
         fallback: {
             currency: "USD",
             annual: { amount: 9.99, decimals: 2 },
-            lifetime: { amount: 29.99, decimals: 2 },
+            lifetime: { amount: 24.99, decimals: 2 },
             discountPct: 0,
             resolved: false
         },
@@ -254,7 +257,7 @@ const KEY_LAUNCHER_CONTENT = {
                         <span class="text-zinc-500 text-sm">/ lifetime</span>
                     </div>
                 `,
-                description: "Ideal for digital detox pursuers who want clean interfaces and basic speed.",
+                description: "Everything you need for a fast, ad-free T9 home screen — free forever, with a 14-day Pro trial.",
                 buttonText: "Download Free",
                 buttonUrl: "https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free",
                 isRecommended: false,
@@ -274,7 +277,7 @@ const KEY_LAUNCHER_CONTENT = {
                 // Rendered by app.js from /api/pricing, which resolves the caller's
                 // country at the edge and returns only that country's prices.
                 regionalPricing: true,
-                description: "Tailor every aspect of your mobile layout to fit your aesthetic lofi chill music routines.",
+                description: "Unlock Focus Mode, Multiple Private Vaults, Liquid Glass, unlimited shortcuts & widgets, and support ongoing development.",
                 buttonText: "Upgrade In-App",
                 buttonUrl: "https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free",
                 isRecommended: true,
@@ -474,11 +477,11 @@ const KEY_LAUNCHER_CONTENT = {
                 role: "Infinix ZERO Flip"
             },
             {
-                quote: "this app is basically perfect. well designed, fast, easy to use, visually stunning. ad free!!!! purchase for full features is a reasonable $5 a year or $10 one time purchase (I will only ever use apps that offer a 1 time purchase) but is perfectly useable without paying. this is everything a launcher should be.",
-                avatar: "assets/alliyah.jpg",
-                initials: "A",
-                author: "Alliyah",
-                role: "Motorola motorola razr 60 ultra"
+                quote: "This launcher is honestly incredible. There is so much attention to detail and customization. You can dial it in exactly how you want. Not only is it a pretty launcher but super functional too. I missed the days of using T9 to quickly search for a contact to call them. You can basically search almost anything on your phone using the T9 method. I downloaded this to experiment with, but didn't expect to enjoy it so much. Great work!",
+                avatar: "",
+                initials: "TA",
+                author: "Tommy Antonucci",
+                role: ""
             },
             {
                 quote: "I felt like this launcher was made for me. Very big Niagara launcher fan, but would install an app dialer and additional apps to improve my experience. This already has an app dialer at its core with super shortcuts, widget page, RSS feed, and categories in the app drawer. Loving this launcher so far and paid for premium!",
@@ -620,6 +623,10 @@ const KEY_LAUNCHER_CONTENT = {
         apkSubtext: "Direct APK / Non-GMS",
         apkTitle: "Download APK",
         featuredOn: "Featured on",
-        listedOn: "Listed on"
+        listedOn: "Listed on",
+        stickySubtext: "4.7 ★ · Free · Ad-free",
+        showAllArticles: "Show all {count} articles",
+        showAllReviews: "Show all {count} reviews",
+        showLess: "Show less"
     }
 };

@@ -21,7 +21,7 @@ module.exports = async function handler(req, res) {
     }
 
     const isLifetime = plan.toLowerCase() === 'lifetime';
-    const amount = isLifetime ? 149000 : 49000;
+    const amount = isLifetime ? 129000 : 49000;
     const planName = isLifetime ? 'Lifetime' : '1 Year';
 
     // PayOS requires orderCode to be an integer

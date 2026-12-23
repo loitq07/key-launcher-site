@@ -191,8 +191,7 @@ test('localized reviews preserve the full source detail instead of summaries', (
             );
         });
         assert.match(localizedReviews[0].quote, /T9/);
-        assert.match(localizedReviews[10].quote, /5/);
-        assert.match(localizedReviews[10].quote, /10/);
+        assert.match(localizedReviews[10].quote, /T9/);
     }
 });
 
@@ -213,7 +212,7 @@ test('pricing has concrete global values before regional pricing resolves', () =
     const pricing = loadLocale('en').KEY_LAUNCHER_CONTENT.pricing;
     assert.equal(pricing.fallback.currency, 'USD');
     assert.equal(pricing.fallback.annual.amount, 9.99);
-    assert.equal(pricing.fallback.lifetime.amount, 29.99);
+    assert.equal(pricing.fallback.lifetime.amount, 24.99);
     assert.equal(pricing.fallback.resolved, false);
 });
 

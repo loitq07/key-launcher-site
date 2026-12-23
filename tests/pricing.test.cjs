@@ -11,11 +11,11 @@ async function requestPricing({ method = 'GET', headers = {}, query = '' } = {})
 
 test('returns only the current region prices with the new lifetime amount', async () => {
     for (const [country, currency, annual, lifetime] of [
-        ['VN', 'VND', 49000, 149000],
-        ['US', 'USD', 9.99, 29.99],
-        ['DE', 'EUR', 8.99, 26.99],
-        ['JP', 'JPY', 1190, 3500],
-        ['IN', 'INR', 169, 490]
+        ['VN', 'VND', 49000, 129000],
+        ['US', 'USD', 9.99, 24.99],
+        ['DE', 'EUR', 8.99, 22.99],
+        ['JP', 'JPY', 1190, 2900],
+        ['IN', 'INR', 220, 550]
     ]) {
         const response = await requestPricing({ headers: { 'x-vercel-ip-country': country } });
         assert.equal(response.status, 200);
@@ -43,7 +43,7 @@ test('client region overrides cannot select another country', async () => {
     const body = await response.json();
     assert.equal(body.country, 'US');
     assert.equal(body.currency, 'USD');
-    assert.equal(body.lifetime.amount, 29.99);
+    assert.equal(body.lifetime.amount, 24.99);
 });
 
 test('missing, unknown, and malformed geolocation do not expose fallback prices', async () => {

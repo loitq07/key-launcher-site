@@ -43,11 +43,16 @@
             "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "4.7",
-                "ratingCount": "120"
+                "ratingCount": "310"
             },
             "description": "Find apps with T9 or QWERTY, try Swipe Typing (Beta), and focus with a Pomodoro desk clock. Free core features, no ads, and optional Pro upgrades.",
             "downloadUrl": "https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free",
             "url": "https://www.keylauncher.app/",
+            "author": {
+                "@type": "Organization",
+                "name": "Lousify Tech",
+                "url": "https://lousifytech.com/"
+            },
             "softwareVersion": "2.0"
         },
         {
@@ -168,32 +173,22 @@
     <!-- Preloads for speed/LCP -->
     <link rel="preload" href="assets/hero_1.webp" as="image" type="image/webp">
     <link rel="preload" href="assets/google_play_badge.png" as="image" type="image/png">
-    <link rel="preload" href="config.js?v=20261217b" as="script">
-    <link rel="preload" href="css/style.css?v=20261025-shared-nav" as="style">
+    <link rel="preload" href="config.js?v=20261223b" as="script">
+    <link rel="preload" href="css/style.css?v=20261223-cro1" as="style">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/style.css?v=20261025-shared-nav">
+    <link rel="stylesheet" href="css/style.css?v=20261223-cro1">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap">
 
-    <!-- Google Material Symbols Outlined -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
-    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
-    </noscript>
-
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
 
-    <!-- CSS Utilities for Filled Material Symbols & Carousel -->
+    <!-- CSS Utilities for Carousel -->
     <style>
-        .material-symbols-filled {
-            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
         /* Hide scrollbar while keeping scroll functionality */
         .hide-scrollbar {
             scrollbar-width: none; /* Firefox */
@@ -249,16 +244,16 @@
             min-height: 18px;
         }
         #media-articles-list {
-            min-height: 1180px;
+            min-height: 460px;
         }
         @media (min-width: 640px) {
             #media-articles-list {
-                min-height: 600px;
+                min-height: 300px;
             }
         }
         @media (min-width: 1024px) {
             #media-articles-list {
-                min-height: 400px;
+                min-height: 220px;
             }
         }
         #features-carousel {
@@ -282,11 +277,11 @@
             }
         }
         #testimonials-grid {
-            min-height: 800px;
+            min-height: 400px;
         }
         @media (min-width: 768px) {
             #testimonials-grid {
-                min-height: 500px;
+                min-height: 320px;
             }
         }
         #faq-accordion {
@@ -295,10 +290,10 @@
     </style>
 
     <!-- Load Content Config File first -->
-    <script src="config.js?v=20261217b" defer></script>
-    <script src="review-translations.js" defer></script>
+    <script src="config.js?v=20261223b" defer></script>
+    <script src="review-translations.js?v=20261223" defer></script>
     <script src="media-translations.js" defer></script>
-    <script src="i18n.js?v=20261025-screenshots" defer></script>
+    <script src="i18n.js?v=20261223" defer></script>
 
     <!-- Inline Blocking Script to Prevent Theme Flashing -->
     <script>
@@ -344,14 +339,6 @@
         ::selection {
             background-color: rgba(251, 188, 6, 0.25);
             color: inherit;
-        }
-
-        /* Adjust Material Symbols alignment */
-        .material-symbols-outlined {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            vertical-align: middle;
         }
 
         /* Hero Carousel Card Deck styles */
@@ -450,7 +437,7 @@
                 <svg aria-hidden="true" class="hidden dark:block" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
                 <svg aria-hidden="true" class="dark:hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
             </button>
-            <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex h-9 items-center justify-center px-4 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors font-display"><span data-nav-label="downloadText">Download Free</span></a>
+            <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" data-cta="nav_desktop" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex h-9 items-center justify-center px-4 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors font-display"><span data-nav-label="downloadText">Download Free</span></a>
             <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900">
                 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
@@ -465,7 +452,7 @@
 <a href="/?lang=en#testimonials" data-nav-link="testimonials" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="testimonials">Reviews</span></a>
 <a href="/?lang=en#faq" data-nav-link="faq" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="faq">FAQ</span></a>
 <a href="/activate?lang=en" data-nav-link="activate" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="activate">Activate license</span></a><a href="https://www.keylauncher.app/help" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="help">Help</span></a></div>
-        <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full px-4 py-2.5 rounded-lg bg-brand-500 text-black font-display font-bold text-sm"><span data-nav-label="downloadText">Download Free</span></a>
+        <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" data-cta="nav_mobile_menu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full px-4 py-2.5 rounded-lg bg-brand-500 text-black font-display font-bold text-sm"><span data-nav-label="downloadText">Download Free</span></a>
     </nav>
 </header>
 
@@ -481,25 +468,25 @@
             </div>
 
             <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-zinc-900 dark:text-white leading-[1.1] mb-6">
-                <span id="hero-title-1">Everything starts</span> <br>
+                <span id="hero-title-1">Open any app</span> <br>
                 <span id="hero-title-2" class="text-brand-500 dark:text-brand-400">
-                    with a key.
+                    in 2 keys.
                 </span>
             </h1>
 
             <p id="hero-desc" class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed mb-8 mx-auto md:mx-0">
-                Launch apps with T9 or QWERTY, try Swipe Typing (Beta), and make room for focus. Customize your home screen, organize private spaces, and turn your phone into a Pomodoro desk clock.
+                The T9 & QWERTY home screen for Android. Fast, minimal, and ad-free — free core with a 14-day Pro trial.
             </p>
 
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto mb-4">
-                <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" id="hero-playstore-link" target="_blank" rel="noopener noreferrer" class="inline-block transform hover:-translate-y-0.5 active:scale-95 cursor-pointer transition-all duration-200">
+                <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" id="hero-playstore-link" data-cta="hero_badge" target="_blank" rel="noopener noreferrer" class="inline-block transform hover:-translate-y-0.5 active:scale-95 cursor-pointer transition-all duration-200">
                     <img id="hero-playstore-badge-img" src="assets/google_play_badge.png" alt="Get it on Google Play" class="h-[52px]" width="173" height="52">
                 </a>
-                <button id="hero-demo-link" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" class="inline-flex items-center justify-center gap-2 px-4 h-[52px] rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:border-brand-500 transition-colors">
+                <button id="hero-demo-link" data-cta="hero_demo" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" class="inline-flex items-center justify-center gap-2 px-4 h-[52px] rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:border-brand-500 transition-colors">
                     <i class="ph-bold ph-play-circle text-xl" aria-hidden="true"></i><span id="hero-demo-text">Watch the 2.0 demo</span>
                 </button>
-                <a href="https://apkpure.com/key-launcher-%C2%B7-t9-productivity/com.loitran.minimalt9launcher.free/download" id="hero-apk-download-link" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-3 px-4 h-[52px] rounded-xl font-medium text-xs text-zinc-900 dark:text-white bg-white/80 dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800/80 shadow-sm transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 group">
+                <a href="https://apkpure.com/key-launcher-%C2%B7-t9-productivity/com.loitran.minimalt9launcher.free/download" id="hero-apk-download-link" data-cta="hero_apk" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-3 px-4 h-[52px] rounded-xl font-medium text-xs text-zinc-900 dark:text-white bg-white/80 dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800/80 shadow-sm transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 group">
                     <div class="w-8 h-8 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
                         <i class="ph-bold ph-android-logo text-base"></i>
                     </div>
@@ -523,9 +510,13 @@
             </div>
 
             <!-- Rating Badge -->
-            <div id="hero-rating-badge" class="flex flex-col md:flex-row items-center gap-2 mb-6 text-xs text-zinc-600 dark:text-zinc-400">
+            <div id="hero-rating-badge" class="flex flex-col md:flex-row items-center gap-2 mb-4 text-xs text-zinc-600 dark:text-zinc-400">
                 <!-- Injected dynamically -->
             </div>
+
+            <a id="hero-press-quote" href="https://www.androidauthority.com/key-launcher-android-launcher-3658970/" target="_blank" rel="noopener noreferrer" class="text-xs italic text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors mb-5 leading-relaxed">
+                "One of the slickest Android launchers I’ve used in years" <span class="not-italic font-semibold text-zinc-800 dark:text-zinc-200">— Android Authority</span>
+            </a>
 
             <!-- Value Props Badges -->
             <div id="hero-value-props" class="flex flex-wrap justify-center md:justify-start items-center gap-x-6 gap-y-2 text-xs font-mono text-zinc-500">
@@ -567,48 +558,10 @@
         </div>
     </section>
 
-    <!-- Press Recognition & Video Review Section -->
     </div>
 
-    <section id="press" class="border-y border-zinc-200 dark:border-zinc-900 bg-zinc-100/50 dark:bg-zinc-950/40 py-20 transition-colors duration-300">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span id="media-badge" class="text-[11px] font-mono tracking-widest text-brand-500 dark:text-brand-400 uppercase font-semibold">Media Coverage</span>
-                <h2 id="media-title" class="font-display font-extrabold text-3xl text-zinc-900 dark:text-white tracking-tight mt-2 mb-4">
-                    Featured In & Reviews
-                </h2>
-                <p id="media-subtitle" class="text-zinc-600 dark:text-zinc-400 text-sm">
-                    See what tech journalists and creators are saying about Key Launcher.
-                </p>
-            </div>
-
-            <div class="flex flex-col gap-12">
-                <!-- Video Showcase -->
-                <div class="w-full max-w-3xl mx-auto flex flex-col">
-                    <div class="w-full aspect-video rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-lg bg-black">
-                        <iframe id="media-video-frame" class="w-full h-full"
-                                src="https://www.youtube.com/embed/1U8iC-S4IRU?si=CZ3GvCIa0jq1SmR9"
-                                title="YouTube video player"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
-                    </div>
-                    <a id="media-video-title" href="" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-500 hover:text-red-500 dark:hover:text-red-400 font-mono mt-3 flex items-center gap-1.5 justify-center transition-colors duration-200">
-                        <!-- Injected by JS -->
-                    </a>
-                </div>
-
-                <!-- Articles Grid -->
-                <div id="media-articles-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-                    <!-- Injected dynamically -->
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Features Section - Scroll-Driven Horizontal Carousel -->
-    <section id="features" style="position: relative;">
+    <section id="features" class="border-t border-zinc-200 dark:border-zinc-900" style="position: relative;">
 
         <!--
             DESKTOP (≥1024px): sticky scene — JS sets outer height,
@@ -684,6 +637,52 @@
 
     </section>
 
+    <!-- Press Recognition & Video Review Section -->
+    <section id="press" class="border-t border-zinc-200 dark:border-zinc-900 bg-zinc-100/50 dark:bg-zinc-950/40 py-20 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span id="media-badge" class="text-[11px] font-mono tracking-widest text-brand-500 dark:text-brand-400 uppercase font-semibold">Media Coverage</span>
+                <h2 id="media-title" class="font-display font-extrabold text-3xl text-zinc-900 dark:text-white tracking-tight mt-2 mb-4">
+                    Featured In & Reviews
+                </h2>
+                <p id="media-subtitle" class="text-zinc-600 dark:text-zinc-400 text-sm">
+                    See what tech journalists and creators are saying about Key Launcher.
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-12">
+                <!-- Video Showcase -->
+                <div class="w-full max-w-3xl mx-auto flex flex-col">
+                    <div class="w-full aspect-video rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-lg bg-black">
+                        <iframe id="media-video-frame" class="w-full h-full"
+                                src="https://www.youtube.com/embed/1U8iC-S4IRU?si=CZ3GvCIa0jq1SmR9"
+                                title="YouTube video player"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
+                    </div>
+                    <a id="media-video-title" href="" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-500 hover:text-red-500 dark:hover:text-red-400 font-mono mt-3 flex items-center gap-1.5 justify-center transition-colors duration-200">
+                        <!-- Injected by JS -->
+                    </a>
+                </div>
+
+                <!-- Articles Grid -->
+                <div>
+                    <div id="media-articles-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+                        <!-- Injected dynamically -->
+                    </div>
+                    <div class="flex justify-center mt-8">
+                        <button id="media-toggle-btn" type="button" aria-expanded="false" class="hidden items-center gap-1.5 px-6 py-2.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 hover:dark:text-white hover:border-zinc-300 hover:dark:border-zinc-700 active:scale-95 cursor-pointer shadow-sm transition-all duration-200">
+                            <span id="media-toggle-text">Show all articles</span>
+                            <i id="media-toggle-icon" class="ph-bold ph-caret-down text-sm transition-transform duration-300" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Focus Mode Highlight Section -->
     <section id="focus-mode" class="border-t border-zinc-200 dark:border-zinc-900 bg-white dark:bg-zinc-950 py-20 md:py-32 transition-colors duration-300 overflow-hidden relative">
         <!-- Glow Decorative Element -->
@@ -693,13 +692,13 @@
             <!-- Centered Header -->
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span id="focus-mode-badge" class="text-[11px] font-mono tracking-widest text-brand-500 dark:text-brand-400 uppercase font-semibold mb-3 block">
-                    Super Focus
+                    Super Focus · Pro
                 </span>
                 <h2 id="focus-mode-title" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-zinc-900 dark:text-white tracking-tight leading-tight mb-6">
                     A desk clock. A little more focus.
                 </h2>
                 <p id="focus-mode-desc" class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-                    Settle into a Pomodoro session with a desk clock, music controls and your agenda. Optional automatic Do Not Disturb uses Android’s priority rules when permission is granted; allowed calls and alerts follow your system settings.
+                    Settle into a Pomodoro session with a desk clock, music controls and your agenda. Optional automatic Do Not Disturb uses Android’s priority rules when permission is granted; allowed calls and alerts follow your system settings. Focus Mode is a Pro feature (try it free for 14 days).
                 </p>
             </div>
 
@@ -719,7 +718,7 @@
                         <div id="pricing-license-desc" class="text-xs text-zinc-500 dark:text-zinc-400">Buy or activate 100% offline license keys via VietQR (PayOS) or International Card (Lemon Squeezy).</div>
                     </div>
                 </div>
-                <a id="pricing-license-btn" href="/activate" class="whitespace-nowrap px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors shrink-0 flex items-center gap-1.5 shadow-sm">
+                <a id="pricing-license-btn" data-cta="pricing_license" href="/activate" class="whitespace-nowrap px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors shrink-0 flex items-center gap-1.5 shadow-sm">
                     <span id="pricing-license-btn-text">Buy / Activate License</span>
                     <i class="ph-bold ph-caret-right text-xs"></i>
                 </a>
@@ -802,12 +801,12 @@
                             </tr>
                         </thead>
                         <tbody id="compare-table-body" class="divide-y divide-zinc-200 dark:divide-zinc-800/80">
-                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">App access</div><div class="text-xs text-zinc-500">How you reach your apps</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">T9 & QWERTY keypad</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Wave alphabet</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">Text-based app list</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Text-based home</td></tr>
-                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Focus tools</div><div class="text-xs text-zinc-500">Different ways to reduce distractions</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">Pomodoro desk clock</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Usage Breaker (Pro)</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">App blocking & launch delays</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Minimal home screen</td></tr>
-                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Customization</div><div class="text-xs text-zinc-500">Ways to shape the home screen</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">Glass, fonts & touch effects</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Themes, icons & fonts (Pro)</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">Monochrome mode</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Text & wallpapers</td></tr>
-                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Organization</div><div class="text-xs text-zinc-500">Keep useful things within reach</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">Vaults, Widget Center & Stack</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Pop-up folders & widget stacks (Pro)</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">Hide apps & notifications</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Hide unused apps</td></tr>
-                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Privacy details</div><div class="text-xs text-zinc-500">Read how each app handles data</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5"><a class="underline underline-offset-2" href="/privacy-policy">Local search; see policy</a></td><td class="compare-col-niagara p-2 sm:p-5 text-center"><a class="underline underline-offset-2" href="https://niagaralauncher.com/privacy-policy/" target="_blank" rel="noopener noreferrer">See privacy policy</a></td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center"><a class="underline underline-offset-2" href="https://www.minimalistphone.com/privacy-policy" target="_blank" rel="noopener noreferrer">See privacy policy</a></td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center"><a class="underline underline-offset-2" href="https://pages.flycricket.io/olauncher/privacy.html" target="_blank" rel="noopener noreferrer">See privacy policy</a></td></tr>
-                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Pricing model</div><div class="text-xs text-zinc-500">Plans and regional prices are shown by each provider</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">Free core<br>Yearly or lifetime Pro</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Free + yearly / lifetime Pro</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">Monthly / annual / one-time</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Free & open source</td></tr>
+                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">App access</div><div class="text-xs text-zinc-500">How you reach your apps</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">2-tap T9 & QWERTY keypad</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Wave alphabet</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">Text-based app list</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Text-based home</td></tr>
+                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Focus tools</div><div class="text-xs text-zinc-500">Different ways to reduce distractions</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">Pomodoro desk clock + Auto DND (Pro)</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Usage Breaker (Pro)</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">App blocking & launch delays</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Minimal home screen</td></tr>
+                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Customization</div><div class="text-xs text-zinc-500">Ways to shape the home screen</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">Liquid Glass, custom fonts & 3D effects</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Themes, icons & fonts (Pro)</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">Monochrome mode</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Text & wallpapers</td></tr>
+                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Organization</div><div class="text-xs text-zinc-500">Keep useful things within reach</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">Multiple Private Vaults, Widget Center & Stack</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Pop-up folders & widget stacks (Pro)</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">Hide apps & notifications</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Hide unused apps</td></tr>
+                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Privacy details</div><div class="text-xs text-zinc-500">Read how each app handles data</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">On-device search · Zero ads (<a class="underline underline-offset-2" href="/privacy-policy">Policy</a>)</td><td class="compare-col-niagara p-2 sm:p-5 text-center"><a class="underline underline-offset-2" href="https://niagaralauncher.com/privacy-policy/" target="_blank" rel="noopener noreferrer">See privacy policy</a></td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center"><a class="underline underline-offset-2" href="https://www.minimalistphone.com/privacy-policy" target="_blank" rel="noopener noreferrer">See privacy policy</a></td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center"><a class="underline underline-offset-2" href="https://pages.flycricket.io/olauncher/privacy.html" target="_blank" rel="noopener noreferrer">See privacy policy</a></td></tr>
+                            <tr><td class="p-2.5 sm:p-5"><div class="font-semibold">Pricing model</div><div class="text-xs text-zinc-500">Plans and regional prices are shown by each provider</div></td><td class="p-2 sm:p-5 text-center bg-brand-500/5">Free core · No ads<br>14-day Pro trial · Yearly or Lifetime</td><td class="compare-col-niagara p-2 sm:p-5 text-center">Free + yearly / lifetime Pro</td><td class="compare-col-minimalistPhone hidden md:table-cell p-2 sm:p-5 text-center">Monthly / annual / one-time</td><td class="compare-col-olauncher hidden md:table-cell p-2 sm:p-5 text-center">Free & open source</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -869,7 +868,7 @@
                 <div class="flex justify-center mt-6">
                     <button id="comparison-toggle-btn" class="flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 hover:dark:text-white hover:border-zinc-300 hover:dark:border-zinc-700 active:scale-95 cursor-pointer shadow-sm transition-all duration-200">
                         <span>Show All Features</span>
-                        <span id="comparison-toggle-icon" class="material-symbols-outlined !text-[16px] transition-transform duration-300">keyboard_arrow_down</span>
+                        <i id="comparison-toggle-icon" class="ph-bold ph-caret-down text-sm transition-transform duration-300" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -888,6 +887,12 @@
         <!-- Testimonials Cards Container -->
         <div id="testimonials-grid" class="columns-1 md:columns-2 lg:columns-3 gap-6">
             <!-- Loaded dynamically -->
+        </div>
+        <div class="flex justify-center mt-6">
+            <button id="testimonials-toggle-btn" type="button" aria-expanded="false" class="hidden items-center gap-1.5 px-6 py-2.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 hover:dark:text-white hover:border-zinc-300 hover:dark:border-zinc-700 active:scale-95 cursor-pointer shadow-sm transition-all duration-200">
+                <span id="testimonials-toggle-text">Show all reviews</span>
+                <i id="testimonials-toggle-icon" class="ph-bold ph-caret-down text-sm transition-transform duration-300" aria-hidden="true"></i>
+            </button>
         </div>
     </section>
 
@@ -924,10 +929,10 @@
             </p>
 
             <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <a href="" id="cta-btn-link" target="_blank" rel="noopener noreferrer" class="inline-block transform hover:-translate-y-0.5 active:scale-95 cursor-pointer transition-all duration-200">
+                <a href="" id="cta-btn-link" data-cta="bottom_cta_badge" target="_blank" rel="noopener noreferrer" class="inline-block transform hover:-translate-y-0.5 active:scale-95 cursor-pointer transition-all duration-200">
                     <img id="cta-badge-img" src="" alt="Get it on Google Play" class="h-14">
                 </a>
-                <a href="https://apkpure.com/key-launcher-%C2%B7-t9-productivity/com.loitran.minimalt9launcher.free/download" id="cta-apk-download-link" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-3 px-5 h-14 rounded-xl font-medium text-xs sm:text-sm text-zinc-900 dark:text-white bg-white/80 dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800/80 shadow-sm transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 group">
+                <a href="https://apkpure.com/key-launcher-%C2%B7-t9-productivity/com.loitran.minimalt9launcher.free/download" id="cta-apk-download-link" data-cta="bottom_cta_apk" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-3 px-5 h-14 rounded-xl font-medium text-xs sm:text-sm text-zinc-900 dark:text-white bg-white/80 dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800/80 shadow-sm transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 group">
                     <div class="w-8 h-8 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
                         <i class="ph-bold ph-android-logo text-base"></i>
                     </div>
@@ -940,6 +945,22 @@
         </div>
     </section>
 
+    <!-- Mobile Sticky Download Bar -->
+    <div id="mobile-sticky-cta" class="sm:hidden fixed bottom-3 inset-x-3 z-40 translate-y-24 opacity-0 pointer-events-none transition-all duration-300" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+        <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md shadow-xl">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <img src="assets/logo_key_launcher.png" alt="Key Launcher" width="36" height="36" class="w-9 h-9 rounded-xl shrink-0">
+                <div class="min-w-0">
+                    <div class="font-display font-bold text-xs text-zinc-900 dark:text-white truncate leading-tight">Key Launcher</div>
+                    <div id="mobile-sticky-subtext" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate leading-tight mt-0.5">4.7 ★ · Free · Ad-free</div>
+                </div>
+            </div>
+            <a id="mobile-sticky-btn" data-cta="mobile_sticky" href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 active:scale-95 text-black font-display font-bold text-xs transition-all shadow-sm">
+                <span id="mobile-sticky-btn-text">Download Free</span>
+            </a>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="border-t border-zinc-200 dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-950 py-12 text-xs text-zinc-500 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -947,9 +968,9 @@
             <div class="flex flex-col items-center md:items-start text-center md:text-left gap-1">
                 <div class="flex items-center gap-2">
                     <span id="footer-brand" class="font-display font-bold text-zinc-900 dark:text-white tracking-tight">Key Launcher</span>
-                    <span id="footer-creator" class="text-[9px] text-zinc-400 dark:text-zinc-500 font-mono tracking-wider ml-1 uppercase"></span>
+                    <a id="footer-creator" href="https://lousifytech.com" target="_blank" rel="noopener noreferrer" class="text-[9px] text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 font-mono tracking-wider ml-1 uppercase transition-colors"></a>
                 </div>
-                <p id="footer-copyright" class="mt-1 text-[11px] text-zinc-400 dark:text-zinc-600">© 2026 Lousify Tech. All rights reserved.</p>
+                <p id="footer-copyright" class="mt-1 text-[11px] text-zinc-400 dark:text-zinc-600">© 2026 <a href="https://lousifytech.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-700 dark:hover:text-zinc-300 underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-2 transition-colors">Lousify Tech</a>. All rights reserved.</p>
             </div>
 
             <!-- Links & Social -->
@@ -988,13 +1009,13 @@
     </dialog>
 
     <!-- Rendering and Theme Scripts -->
-    <script src="app.js?v=20261217" defer></script>
+    <script src="app.js?v=20261223-cro1" defer></script>
     <script src="demo.js" defer></script>
     <!-- Vercel Analytics -->
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-<script src="/navigation.js?v=20261025-shared-nav" defer></script>
+<script src="/navigation.js?v=20261223-cro1" defer></script>
 </body>
 </html>

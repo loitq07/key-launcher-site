@@ -53,9 +53,9 @@ function generateNavigation() {
             ? source.replace(/<!-- SITE_NAVIGATION_START -->[\s\S]*?<!-- SITE_NAVIGATION_END -->/, header)
             : source.replace(/<header\b[\s\S]*?<\/header>/, header);
         source = source.replace(/<script src="\/navigation\.js[^\"]*" defer><\/script>\s*/g, '');
-        source = source.replace('</body>', '<script src="/navigation.js?v=20261025-shared-nav" defer></script>\n</body>');
-        source = source.replace(/style\.css(?:\?v=[^"\s]+)?"/g, 'style.css?v=20261025-shared-nav"');
-        source = source.replace(/src="app\.js(?:\?[^\"]*)?"/g, 'src="app.js?v=20261025-shared-nav"');
+        source = source.replace('</body>', '<script src="/navigation.js?v=20261223-cro1" defer></script>\n</body>');
+        source = source.replace(/style\.css(?:\?v=[^"\s]+)?"/g, 'style.css?v=20261223-cro1"');
+        source = source.replace(/src="app\.js(?:\?[^\"]*)?"/g, 'src="app.js?v=20261223-cro1"');
         source = source.split('\n').map(line => line.trimEnd()).join('\n');
         fs.writeFileSync(filename, source, 'utf8');
     }

@@ -98,6 +98,13 @@ function renderContent() {
         heroTrustAlt.innerHTML = `${ui.listedOn} <strong class="text-zinc-800 dark:text-zinc-200 font-semibold">AlternativeTo</strong>`;
     }
 
+    const heroPressQuote = document.getElementById('hero-press-quote');
+    if (heroPressQuote && data.hero.pressQuote) {
+        const source = data.hero.pressQuoteSource || 'Android Authority';
+        if (data.hero.pressQuoteUrl) heroPressQuote.href = data.hero.pressQuoteUrl;
+        heroPressQuote.innerHTML = `${data.hero.pressQuote} <span class="not-italic font-semibold text-zinc-800 dark:text-zinc-200">— ${source}</span>`;
+    }
+
     // document.getElementById('hero-reddit-btn').href = data.hero.redditBtnUrl;
     // document.getElementById('hero-discord-btn').href = data.hero.discordBtnUrl;
     // document.getElementById('hero-telegram-btn').href = data.hero.telegramBtnUrl;
@@ -418,14 +425,15 @@ function renderContent() {
         mediaVideoTitle.href = data.media.video.url;
     }
     
+    const VISIBLE_PRESS_COUNT = 3;
     const articlesContainer = document.getElementById('media-articles-list');
-    articlesContainer.innerHTML = data.media.articles.map(article => `
-        <a href="${article.url}" target="_blank" rel="noopener noreferrer" class="group h-full flex flex-col border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/20 hover:border-zinc-300 hover:dark:border-zinc-700 p-4 rounded-xl transition-all shadow-sm">
+    articlesContainer.innerHTML = data.media.articles.map((article, idx) => {
+        const isExtra = idx >= VISIBLE_PRESS_COUNT;
+        return `
+        <a href="${article.url}" target="_blank" rel="noopener noreferrer" class="group h-full flex-col border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/20 hover:border-zinc-300 hover:dark:border-zinc-700 p-4 rounded-xl transition-all shadow-sm ${isExtra ? 'media-extra-card hidden' : 'flex'}">
             <div class="flex items-center justify-between mb-1.5">
                 ${renderArticleLogo(article)}
-                <span class="material-symbols-outlined text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white !text-[16px] transition-colors">
-                    north_east
-                </span>
+                <i class="ph-bold ph-arrow-up-right text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white text-sm transition-colors" aria-hidden="true"></i>
             </div>
             <h4 class="font-display font-bold text-base leading-snug text-zinc-900 dark:text-white group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors mt-2">
                 ${article.title}
@@ -435,17 +443,40 @@ function renderContent() {
                 ${data.translationNote ? `<span class="ml-1.5 not-italic whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">${data.translationNote}</span>` : ''}
             </p>
         </a>
-    `).join('');
+    `;
+    }).join('');
+
+    const mediaToggleBtn = document.getElementById('media-toggle-btn');
+    const mediaToggleText = document.getElementById('media-toggle-text');
+    const mediaToggleIcon = document.getElementById('media-toggle-icon');
+    if (mediaToggleBtn && data.media.articles.length > VISIBLE_PRESS_COUNT) {
+        const showMoreLabel = (ui.showAllArticles || 'Show all {count} articles').replace('{count}', data.media.articles.length);
+        const showLessLabel = ui.showLess || 'Show less';
+        let mediaExpanded = false;
+        mediaToggleBtn.classList.remove('hidden');
+        mediaToggleBtn.classList.add('inline-flex');
+        if (mediaToggleText) mediaToggleText.innerText = showMoreLabel;
+        mediaToggleBtn.addEventListener('click', () => {
+            mediaExpanded = !mediaExpanded;
+            articlesContainer.querySelectorAll('.media-extra-card').forEach(card => {
+                card.classList.toggle('hidden', !mediaExpanded);
+                card.classList.toggle('flex', mediaExpanded);
+            });
+            mediaToggleBtn.setAttribute('aria-expanded', String(mediaExpanded));
+            if (mediaToggleText) mediaToggleText.innerText = mediaExpanded ? showLessLabel : showMoreLabel;
+            if (mediaToggleIcon) mediaToggleIcon.style.transform = mediaExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+    }
 
     // ── Features Section ──────────────────────────────────────────────
     function buildFeatureCard(item, mobile = false) {
         const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
         return `
         <article class="feature-card ${mobile ? 'feature-card-mobile' : ''} snap-start shrink-0 rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex flex-col" data-feature="${item.id}">
-            <div class="feature-card-visual bg-black flex-1 min-h-0 overflow-hidden">
+            <div class="feature-card-visual bg-black w-full shrink-0 overflow-hidden">
                 <img src="${item.image}" alt="${escape(item.imageAlt)}" loading="lazy" decoding="async" class="w-full h-full object-contain">
             </div>
-            <div class="p-5">
+            <div class="p-5 flex-1">
                 <div class="flex flex-wrap items-center gap-2 mb-2">
                     <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white">${escape(item.title)}</h3>
                     ${item.badge ? `<span class="rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 px-2 py-1 text-[10px] font-semibold">${escape(item.badge)}</span>` : ''}
@@ -900,16 +931,14 @@ function renderContent() {
                 <ul class="space-y-4 text-sm text-zinc-700 dark:text-zinc-300">
                     ${plan.features.map(f => `
                         <li class="flex items-start gap-3 ${f.included ? '' : 'text-zinc-400 dark:text-zinc-600 opacity-60'}">
-                            <span class="material-symbols-outlined shrink-0 !text-[20px] ${f.included ? (plan.isRecommended ? 'text-zinc-900 dark:text-white material-symbols-filled' : 'text-zinc-400 dark:text-zinc-500') : 'text-zinc-300 dark:text-zinc-700'}">
-                                ${f.included ? 'check_circle' : 'cancel'}
-                            </span>
+                            <i class="${f.included ? (plan.isRecommended ? 'ph-fill ph-check-circle text-zinc-900 dark:text-white' : 'ph ph-check-circle text-zinc-400 dark:text-zinc-500') : 'ph ph-x-circle text-zinc-300 dark:text-zinc-700'} shrink-0 text-xl leading-none mt-0.5" aria-hidden="true"></i>
                             <span class="font-medium">${f.name}</span>
                         </li>
                     `).join('')}
                 </ul>
             </div>
             
-            <a href="${plan.buttonUrl}" target="_blank" rel="noopener noreferrer" class="mt-10 w-full py-3.5 rounded-xl text-center font-display text-sm font-bold cursor-pointer active:scale-[0.98] transition-all duration-200 ${plan.isRecommended ? 'bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-md' : 'border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 hover:dark:text-white hover:border-zinc-300'}">
+            <a href="${plan.buttonUrl}" data-cta="${plan.isRecommended ? 'pricing_pro' : 'pricing_free'}" target="_blank" rel="noopener noreferrer" class="mt-10 w-full py-3.5 rounded-xl text-center font-display text-sm font-bold cursor-pointer active:scale-[0.98] transition-all duration-200 ${plan.isRecommended ? 'bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-md' : 'border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 hover:dark:text-white hover:border-zinc-300'}">
                 ${plan.buttonText}
             </a>
         </div>
@@ -957,16 +986,12 @@ function renderContent() {
     function formatCellVal(val, isProColumn = false) {
         if (val === '✅') {
             return `
-                <span class="material-symbols-outlined material-symbols-filled text-emerald-500 !text-[18px] sm:!text-[20px]" aria-label="Included">
-                    check_circle
-                </span>
+                <i class="ph-fill ph-check-circle text-emerald-500 text-lg sm:text-xl leading-none" aria-label="Included"></i>
             `;
         }
         if (val === '❌') {
             return `
-                <span class="material-symbols-outlined text-zinc-300 dark:text-zinc-700 !text-[18px] sm:!text-[20px]" aria-label="Not included">
-                    cancel
-                </span>
+                <i class="ph ph-x-circle text-zinc-300 dark:text-zinc-700 text-lg sm:text-xl leading-none" aria-label="Not included"></i>
             `;
         }
         
@@ -1043,11 +1068,14 @@ function renderContent() {
     }
 
     // Testimonials
+    const VISIBLE_REVIEWS_COUNT = 6;
     document.getElementById('testimonials-badge').innerText = data.testimonials.badgeText;
     document.getElementById('testimonials-title').innerHTML = data.testimonials.title;
     const testimonialsContainer = document.getElementById('testimonials-grid');
-    testimonialsContainer.innerHTML = data.testimonials.items.map(item => `
-        <div class="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/10 rounded-2xl p-6 flex flex-col justify-between shadow-sm break-inside-avoid inline-block w-full mb-6">
+    testimonialsContainer.innerHTML = data.testimonials.items.map((item, idx) => {
+        const isExtra = idx >= VISIBLE_REVIEWS_COUNT;
+        return `
+        <div class="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/10 rounded-2xl p-6 flex-col justify-between shadow-sm break-inside-avoid w-full mb-6 ${isExtra ? 'testimonial-extra-card hidden' : 'inline-block'}">
             <p class="text-zinc-600 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed mb-6">"${item.quote}" ${data.translationNote ? `<span class="ml-1 whitespace-nowrap text-[9px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">${data.translationNote}</span>` : ''}</p>
             <div class="flex items-center gap-3">
                 ${item.avatar ? (
@@ -1067,7 +1095,30 @@ function renderContent() {
                 </div>
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
+
+    const reviewsToggleBtn = document.getElementById('testimonials-toggle-btn');
+    const reviewsToggleText = document.getElementById('testimonials-toggle-text');
+    const reviewsToggleIcon = document.getElementById('testimonials-toggle-icon');
+    if (reviewsToggleBtn && data.testimonials.items.length > VISIBLE_REVIEWS_COUNT) {
+        const showMoreLabel = (ui.showAllReviews || 'Show all {count} reviews').replace('{count}', data.testimonials.items.length);
+        const showLessLabel = ui.showLess || 'Show less';
+        let reviewsExpanded = false;
+        reviewsToggleBtn.classList.remove('hidden');
+        reviewsToggleBtn.classList.add('inline-flex');
+        if (reviewsToggleText) reviewsToggleText.innerText = showMoreLabel;
+        reviewsToggleBtn.addEventListener('click', () => {
+            reviewsExpanded = !reviewsExpanded;
+            testimonialsContainer.querySelectorAll('.testimonial-extra-card').forEach(card => {
+                card.classList.toggle('hidden', !reviewsExpanded);
+                card.classList.toggle('inline-block', reviewsExpanded);
+            });
+            reviewsToggleBtn.setAttribute('aria-expanded', String(reviewsExpanded));
+            if (reviewsToggleText) reviewsToggleText.innerText = reviewsExpanded ? showLessLabel : showMoreLabel;
+            if (reviewsToggleIcon) reviewsToggleIcon.style.transform = reviewsExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+    }
 
     // FAQs
     document.getElementById('faq-badge').innerText = data.faq.badgeText;
@@ -1080,9 +1131,7 @@ function renderContent() {
             <div class="faq-item border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-900/10 backdrop-blur-md rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:border-zinc-300 hover:dark:border-zinc-700">
                 <button class="faq-trigger w-full flex items-center justify-between p-5 text-left font-display font-bold text-sm sm:text-base text-zinc-900 dark:text-white cursor-pointer select-none focus:outline-none" aria-expanded="false" data-index="${idx}">
                     <span>${item.question}</span>
-                    <span class="material-symbols-outlined shrink-0 text-zinc-400 dark:text-zinc-500 transition-transform duration-300 !text-[20px] ml-4 pointer-events-none">
-                        keyboard_arrow_down
-                    </span>
+                    <i class="ph-bold ph-caret-down faq-chevron shrink-0 text-zinc-400 dark:text-zinc-500 transition-transform duration-300 text-base ml-4 pointer-events-none" aria-hidden="true"></i>
                 </button>
                 <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
                     <div class="p-5 pt-0 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans border-t border-zinc-100/50 dark:border-zinc-800/30">
@@ -1098,7 +1147,7 @@ function renderContent() {
             trigger.addEventListener('click', () => {
                 const item = trigger.closest('.faq-item');
                 const content = item.querySelector('.faq-content');
-                const icon = trigger.querySelector('.material-symbols-outlined');
+                const icon = trigger.querySelector('.faq-chevron');
                 const isOpen = trigger.getAttribute('aria-expanded') === 'true';
 
                 // Close all other items first (accordion style)
@@ -1106,7 +1155,7 @@ function renderContent() {
                     if (otherTrigger !== trigger) {
                         const otherItem = otherTrigger.closest('.faq-item');
                         const otherContent = otherItem.querySelector('.faq-content');
-                        const otherIcon = otherTrigger.querySelector('.material-symbols-outlined');
+                        const otherIcon = otherTrigger.querySelector('.faq-chevron');
                         otherTrigger.setAttribute('aria-expanded', 'false');
                         otherContent.style.maxHeight = '0px';
                         if (otherIcon) {
@@ -1166,8 +1215,16 @@ function renderContent() {
     const footerCreator = document.getElementById('footer-creator');
     if (footerCreator) {
         footerCreator.innerText = data.footer.creatorText;
+        footerCreator.href = 'https://lousifytech.com';
     }
-    document.getElementById('footer-copyright').innerText = data.footer.copyright;
+    const footerCopyright = document.getElementById('footer-copyright');
+    if (footerCopyright) {
+        const escapedCopyright = String(data.footer.copyright).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        footerCopyright.innerHTML = escapedCopyright.replace(
+            /Lousify Tech/g,
+            '<a href="https://lousifytech.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-700 dark:hover:text-zinc-300 underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-2 transition-colors">Lousify Tech</a>'
+        );
+    }
 
     const footerHelp = document.getElementById('footer-help-link');
     if (footerHelp) {
@@ -1225,6 +1282,52 @@ function renderContent() {
             telegramLink.classList.add('hidden');
         }
     }
+
+    // Mobile Sticky Download Bar
+    const stickyBar = document.getElementById('mobile-sticky-cta');
+    const stickyBtn = document.getElementById('mobile-sticky-btn');
+    const stickyBtnText = document.getElementById('mobile-sticky-btn-text');
+    const stickySubtext = document.getElementById('mobile-sticky-subtext');
+    if (stickyBar && stickyBtn) {
+        stickyBtn.href = data.hero.playStoreBtnUrl;
+        if (stickyBtnText) stickyBtnText.innerText = data.navigation.downloadText;
+        if (stickySubtext && ui.stickySubtext) stickySubtext.innerText = ui.stickySubtext;
+
+        let heroPassed = false;
+        let bottomAreaVisible = false;
+        const syncStickyBar = () => {
+            const show = heroPassed && !bottomAreaVisible;
+            stickyBar.classList.toggle('translate-y-0', show);
+            stickyBar.classList.toggle('opacity-100', show);
+            stickyBar.classList.toggle('pointer-events-auto', show);
+            stickyBar.classList.toggle('translate-y-24', !show);
+            stickyBar.classList.toggle('opacity-0', !show);
+            stickyBar.classList.toggle('pointer-events-none', !show);
+        };
+
+        if ('IntersectionObserver' in window) {
+            const bottomSection = ctaBtnLink?.closest('section') || ctaBtnLink;
+            const footerEl = document.querySelector('footer');
+            const visibleBottomTargets = new Set();
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.target === heroPlayLink) {
+                        heroPassed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+                    } else {
+                        if (entry.isIntersecting) visibleBottomTargets.add(entry.target);
+                        else visibleBottomTargets.delete(entry.target);
+                        bottomAreaVisible = visibleBottomTargets.size > 0;
+                    }
+                });
+                syncStickyBar();
+            }, { threshold: 0.05 });
+            observer.observe(heroPlayLink);
+            if (bottomSection) observer.observe(bottomSection);
+            if (footerEl) observer.observe(footerEl);
+        }
+    }
+
+    window.KEY_LAUNCHER_REFRESH_CTAS?.();
 }
 
 // Navigation, theme and locale controls are owned by navigation.js.
