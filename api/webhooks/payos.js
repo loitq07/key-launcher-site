@@ -1,4 +1,4 @@
-const { verifyWebhookSignature, getPayOSConfig } = require('../_payos.cjs');
+const { verifyWebhookSignature, getPayOSConfig, planForAmount } = require('../_payos.cjs');
 const { generateLicense } = require('../_license.cjs');
 
 module.exports = async function handler(req, res) {
@@ -26,14 +26,18 @@ module.exports = async function handler(req, res) {
       const { orderCode, amount, description } = data;
       console.log(`PayOS Payment Confirmed for orderCode=${orderCode}, amount=${amount}`);
 
-      // Determine plan from amount or description
-      const isLifetime = amount >= 100000;
+      // PayOS also sends a sample order when the webhook is registered, so acknowledge unknown amounts
+      const plan = planForAmount(amount);
+      if (!plan) {
+        console.warn(`PayOS order ${orderCode} matches no plan: amount=${amount}. No license issued.`);
+        return res.status(200).json({ success: true, keyGenerated: false, orderCode });
+      }
       const customerEmail = data.buyerEmail || `order_${orderCode}@payos.keylauncher.app`;
 
       const { key, payload } = generateLicense({
         email: customerEmail,
-        type: isLifetime ? 'LIFETIME' : 'YEARLY',
-        expiresInDays: isLifetime ? 0 : 365
+        type: plan.type,
+        expiresInDays: plan.expiresInDays
       });
 
       console.log(`Generated Key Launcher license for order ${orderCode}: ${key.take ? key.take(16) : key.slice(0, 16)}...`);

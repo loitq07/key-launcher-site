@@ -210,8 +210,8 @@
         <section id="state-default" class="hidden">
             <div class="text-center mb-8">
                 <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
-                    <span lang-content="vi">Kích hoạt & Mua Bản quyền Pro</span>
-                    <span lang-content="en">Activate & Buy Pro License</span>
+                    <span lang-content="vi">Kích hoạt Bản quyền Pro</span>
+                    <span lang-content="en">Activate Your Pro License</span>
                 </h1>
                 <p class="text-zinc-400 text-sm">
                     <span lang-content="vi">Dành cho người dùng E-Ink (Boox Palma), điện thoại phím bấm (Qin, Cat S22) và kho ứng dụng thay thế (GitHub, F-Droid).</span>
@@ -235,8 +235,22 @@
                 <div id="manual-key-error" class="hidden text-xs text-rose-400 mt-2"></div>
             </div>
 
-            <!-- Direct Purchase Options (International + Vietnam VietQR) -->
-            <div class="border-t border-zinc-800/80 pt-8">
+            <!-- No key yet: Google Play is the only working way to buy Pro for now -->
+            <div id="play-purchase" class="border-t border-zinc-800/80 pt-8 text-center">
+                <h2 class="text-base font-bold text-white mb-2">
+                    <span lang-content="vi">Chưa có mã? Mua Pro qua Google Play</span>
+                    <span lang-content="en">Don't have a key? Get Pro on Google Play</span>
+                </h2>
+                <p class="text-xs text-zinc-400 mb-5 max-w-md mx-auto">
+                    <span lang-content="vi">Cài Key Launcher miễn phí rồi nâng cấp lên Pro ngay trong ứng dụng. Không cần nhập mã.</span>
+                    <span lang-content="en">Install Key Launcher for free, then upgrade to Pro inside the app. No key needed.</span>
+                </p>
+                <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" data-cta="activate_badge" target="_blank" rel="noopener noreferrer" class="google-play-badge inline-block"><img src="assets/google_play_badge.webp" alt="Get it on Google Play" class="h-14 w-auto"></a>
+            </div>
+
+            <!-- Direct checkout (PayOS + Lemon Squeezy). Hidden until both gateways are set up:
+                 remove the "hidden" class once PAYOS_* is configured and the Lemon Squeezy product is live. -->
+            <div id="direct-checkout" class="hidden border-t border-zinc-800/80 pt-8">
                 <h2 class="text-base font-bold text-white mb-4 text-center">
                     <span lang-content="vi">Chưa có mã? Mua bản quyền tự động</span>
                     <span lang-content="en">Don't have a key? Buy instant license</span>
@@ -431,7 +445,7 @@
 
                     if (data.status === 'PAID' && data.key) {
                         clearInterval(timer);
-                        renderReadyKey(data.key, email, plan);
+                        renderReadyKey(data.key, email, data.payload && data.payload.type);
                     } else if (data.status === 'CANCELLED') {
                         clearInterval(timer);
                         alert('Giao dịch đã bị huỷ.');

@@ -1,4 +1,4 @@
-const { getPaymentStatus, getPayOSConfig } = require('../_payos.cjs');
+const { getPaymentStatus, getPayOSConfig, planForAmount } = require('../_payos.cjs');
 const { generateLicense } = require('../_license.cjs');
 
 module.exports = async function handler(req, res) {
@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const { orderCode, email, plan = 'lifetime' } = req.query || {};
+  const { orderCode, email } = req.query || {};
 
   if (!orderCode) {
     return res.status(400).json({ error: 'Missing orderCode parameter' });
@@ -30,11 +30,16 @@ module.exports = async function handler(req, res) {
 
     if (status === 'PAID') {
       const customerEmail = email || 'customer@payos.vn';
-      const isLifetime = plan.toLowerCase() === 'lifetime';
+      const plan = planForAmount(orderData.amount);
+      if (!plan || Number(orderData.amountPaid) < plan.amount) {
+        console.error(`PayOS order ${orderCode} is PAID but matches no plan: amount=${orderData.amount}, paid=${orderData.amountPaid}`);
+        return res.status(409).json({ error: 'PLAN_NOT_RECOGNIZED', orderCode });
+      }
+
       const { key, payload } = generateLicense({
         email: customerEmail,
-        type: isLifetime ? 'LIFETIME' : 'YEARLY',
-        expiresInDays: isLifetime ? 0 : 365
+        type: plan.type,
+        expiresInDays: plan.expiresInDays
       });
 
       return res.status(200).json({

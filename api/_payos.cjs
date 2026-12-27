@@ -2,6 +2,18 @@ const crypto = require('crypto');
 
 const PAYOS_API_URL = 'https://api-merchant.payos.vn/v2/payment-requests';
 
+// What each plan costs, in VND. Licenses are issued from the amount PayOS reports, never from
+// anything the browser sends.
+const PLANS = {
+  lifetime: { amount: 129000, name: 'Lifetime', type: 'LIFETIME', expiresInDays: 0 },
+  yearly: { amount: 49000, name: '1 Year', type: 'YEARLY', expiresInDays: 365 }
+};
+
+/** The plan sold at exactly this amount, or null when nothing is sold at that price. */
+function planForAmount(amount) {
+  return Object.values(PLANS).find(plan => plan.amount === Number(amount)) || null;
+}
+
 function getPayOSConfig() {
   return {
     clientId: process.env.PAYOS_CLIENT_ID || '',
@@ -132,5 +144,7 @@ module.exports = {
   verifyWebhookSignature,
   createPaymentLink,
   getPaymentStatus,
-  getPayOSConfig
+  getPayOSConfig,
+  planForAmount,
+  PLANS
 };

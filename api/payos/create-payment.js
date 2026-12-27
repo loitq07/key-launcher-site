@@ -1,4 +1,4 @@
-const { createPaymentLink, getPayOSConfig } = require('../_payos.cjs');
+const { createPaymentLink, getPayOSConfig, PLANS } = require('../_payos.cjs');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -21,8 +21,7 @@ module.exports = async function handler(req, res) {
     }
 
     const isLifetime = plan.toLowerCase() === 'lifetime';
-    const amount = isLifetime ? 129000 : 49000;
-    const planName = isLifetime ? 'Lifetime' : '1 Year';
+    const { amount, name: planName } = isLifetime ? PLANS.lifetime : PLANS.yearly;
 
     // PayOS requires orderCode to be an integer
     const orderCode = Math.floor(Date.now() / 1000) * 100 + Math.floor(Math.random() * 100);
