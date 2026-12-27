@@ -16,6 +16,7 @@ const publicFiles = [
     'app.js',
     'navigation.js',
     'demo.js',
+    'walkthrough.js',
     'config.js',
     'i18n.js',
     'review-translations.js',

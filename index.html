@@ -173,7 +173,7 @@
     <!-- Preloads for speed/LCP -->
     <link rel="preload" href="assets/hero_1.webp" as="image" type="image/webp">
     <link rel="preload" href="assets/google_play_badge.png" as="image" type="image/png">
-    <link rel="preload" href="config.js?v=20261223b" as="script">
+    <link rel="preload" href="config.js?v=20261227" as="script">
     <link rel="preload" href="css/style.css?v=20261223-cro1" as="style">
 
     <!-- Stylesheets -->
@@ -290,10 +290,10 @@
     </style>
 
     <!-- Load Content Config File first -->
-    <script src="config.js?v=20261223b" defer></script>
+    <script src="config.js?v=20261227" defer></script>
     <script src="review-translations.js?v=20261223" defer></script>
     <script src="media-translations.js" defer></script>
-    <script src="i18n.js?v=20261223" defer></script>
+    <script src="i18n.js?v=20261227" defer></script>
 
     <!-- Inline Blocking Script to Prevent Theme Flashing -->
     <script>
@@ -484,7 +484,7 @@
                     <img id="hero-playstore-badge-img" src="assets/google_play_badge.png" alt="Get it on Google Play" class="h-[52px]" width="173" height="52">
                 </a>
                 <button id="hero-demo-link" data-cta="hero_demo" type="button" aria-haspopup="dialog" aria-controls="demo-dialog" class="inline-flex items-center justify-center gap-2 px-4 h-[52px] rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:border-brand-500 transition-colors">
-                    <i class="ph-bold ph-play-circle text-xl" aria-hidden="true"></i><span id="hero-demo-text">Watch the 2.0 demo</span>
+                    <i class="ph-bold ph-play-circle text-xl" aria-hidden="true"></i><span id="hero-demo-text">Watch the 1-min demo</span>
                 </button>
                 <a href="https://apkpure.com/key-launcher-%C2%B7-t9-productivity/com.loitran.minimalt9launcher.free/download" id="hero-apk-download-link" data-cta="hero_apk" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-3 px-4 h-[52px] rounded-xl font-medium text-xs text-zinc-900 dark:text-white bg-white/80 dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800/80 shadow-sm transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 group">
                     <div class="w-8 h-8 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
@@ -635,6 +635,36 @@
             </div>
         </div>
 
+    </section>
+
+    <!-- Full walkthrough: the YouTube player loads only after a click (walkthrough.js) -->
+    <section id="walkthrough" class="border-t border-zinc-200 dark:border-zinc-900 bg-white dark:bg-zinc-950 py-20 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span id="walkthrough-badge" class="text-[11px] font-mono tracking-widest text-brand-500 dark:text-brand-400 uppercase font-semibold">Full walkthrough</span>
+                <h2 id="walkthrough-title" class="font-display font-extrabold text-3xl text-zinc-900 dark:text-white tracking-tight mt-2 mb-4">See the whole app in 5 minutes</h2>
+                <p id="walkthrough-subtitle" class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">From a fresh install to lights out: typing, shortcuts, themes, Private Vault and Super Focus.</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div id="walkthrough-player" class="relative aspect-video rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-lg bg-black">
+                    <a id="walkthrough-play" data-cta="walkthrough_play" href="https://www.youtube.com/watch?v=XtUG2dlPa9o" target="_blank" rel="noopener noreferrer" class="group absolute inset-0 block focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-brand-500">
+                        <img src="assets/walkthrough.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                            <span class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-brand-500 text-zinc-950 shadow-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-110"><i class="ph-fill ph-play text-2xl md:text-3xl"></i></span>
+                        </span>
+                        <span class="absolute right-3 bottom-3 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-semibold" aria-hidden="true">4:47</span>
+                        <span id="walkthrough-play-text" class="sr-only">Play video</span>
+                    </a>
+                </div>
+                <div class="mt-5 xl:-mx-16 flex flex-wrap items-center justify-center gap-2">
+                    <span id="walkthrough-jump" class="w-full sm:w-auto text-center text-xs text-zinc-500 dark:text-zinc-400 sm:mr-1">Jump to</span>
+                    <div id="walkthrough-chapters" class="contents"></div>
+                </div>
+                <div class="mt-8 flex justify-center">
+                    <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" data-cta="walkthrough_badge" target="_blank" rel="noopener noreferrer" class="google-play-badge"><img src="assets/google_play_badge.png" alt="Get it on Google Play" width="173" height="52" loading="lazy"></a>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Press Recognition & Video Review Section -->
@@ -1002,7 +1032,7 @@
 
     <dialog id="demo-dialog" class="demo-dialog bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 shadow-2xl" aria-labelledby="demo-dialog-title">
         <div class="flex items-center justify-between gap-4 p-4 border-b border-zinc-200 dark:border-zinc-800">
-            <h2 id="demo-dialog-title" class="font-display font-bold text-base">Key Launcher 2.0 demo</h2>
+            <h2 id="demo-dialog-title" class="font-display font-bold text-base">Key Launcher demo</h2>
             <button id="demo-close" type="button" autofocus class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="Close video"><i class="ph-bold ph-x text-xl" aria-hidden="true"></i></button>
         </div>
         <div id="demo-video-container" class="aspect-[9/16] w-full bg-black"></div>
@@ -1011,6 +1041,7 @@
     <!-- Rendering and Theme Scripts -->
     <script src="app.js?v=20261223-cro1" defer></script>
     <script src="demo.js" defer></script>
+    <script src="walkthrough.js?v=20261227" defer></script>
     <!-- Vercel Analytics -->
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

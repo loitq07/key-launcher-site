@@ -81,6 +81,19 @@ test('every language offered by the selector has a complete core translation', (
     }
 });
 
+test('walkthrough section is translated and its chapters stay in step', () => {
+    const english = loadLocale('en').KEY_LAUNCHER_CONTENT.walkthrough;
+    assert.equal(english.chapters.length, 6);
+    for (const locale of ['vi', 'es', 'pt-BR', 'id', 'fr', 'de']) {
+        const copy = loadLocale(locale).KEY_LAUNCHER_CONTENT.walkthrough;
+        for (const key of ['badgeText', 'title', 'subtitle', 'playText', 'jumpText']) {
+            assert.ok(copy[key] && copy[key] !== english[key], `${locale} ${key}`);
+        }
+        assert.equal(copy.videoId, english.videoId);
+        assert.ok(copy.chapters.every((chapter, index) => chapter.label && chapter.start === english.chapters[index].start), locale);
+    }
+});
+
 test('browser locale is used on the first visit and unsupported locales fall back to English', () => {
     assert.equal(loadLocale(null, 'vi-VN').window.KEY_LAUNCHER_I18N.locale, 'vi');
     assert.equal(loadLocale('xx').window.KEY_LAUNCHER_I18N.locale, 'en');

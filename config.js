@@ -35,9 +35,9 @@ const KEY_LAUNCHER_CONTENT = {
         pressQuote: "\"One of the slickest Android launchers I’ve used in years\"",
         pressQuoteSource: "Android Authority",
         pressQuoteUrl: "https://www.androidauthority.com/key-launcher-android-launcher-3658970/",
-        demoText: "Watch the 2.0 demo",
+        demoText: "Watch the 1-min demo",
         demoEmbedUrl: "https://www.youtube-nocookie.com/embed/eomHRqCAvow",
-        demoTitle: "Key Launcher 2.0 demo",
+        demoTitle: "Key Launcher demo",
         demoCloseText: "Close video",
         demoUrl: "https://youtu.be/eomHRqCAvow",
         playStoreBtnUrl: "https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free",
@@ -51,6 +51,25 @@ const KEY_LAUNCHER_CONTENT = {
             label: "4.7/5 on Google Play"
         },
         valueProps: ["T9 & QWERTY search", "Swipe Typing (Beta)", "Free core · Ad-free"]
+    },
+
+    // Full walkthrough video (between Features and Press)
+    walkthrough: {
+        videoId: "XtUG2dlPa9o",
+        badgeText: "Full walkthrough",
+        title: "See the whole app in 5 minutes",
+        subtitle: "From a fresh install to lights out: typing, shortcuts, themes, Private Vault and Super Focus.",
+        playText: "Play video",
+        jumpText: "Jump to",
+        // Starts in seconds; keep in step with the chapters in the YouTube description.
+        chapters: [
+            { start: 14, label: "Set up" },
+            { start: 34, label: "T9 search" },
+            { start: 72, label: "Super Shortcuts" },
+            { start: 176, label: "Themes & keyboards" },
+            { start: 220, label: "Private Vault" },
+            { start: 232, label: "Super Focus" }
+        ]
     },
 
     // Media Coverage / Press & Videos
