@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dumb Phone Launcher for Android: Keep Your Smartphone, Lose the Noise</title>
+    <meta name="description" content="A dumb phone launcher for Android gives you a calm, keypad-first home screen without new hardware. What to look for, and how to set it up.">
+    <link rel="canonical" href="https://www.keylauncher.app/blog/dumb-phone-launcher-android">
+    <link rel="alternate" hreflang="en" href="https://www.keylauncher.app/blog/dumb-phone-launcher-android">
+    <link rel="alternate" hreflang="vi" href="https://www.keylauncher.app/blog/vi/dumb-phone-launcher-android">
+    <link rel="alternate" hreflang="x-default" href="https://www.keylauncher.app/blog/dumb-phone-launcher-android">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.keylauncher.app/blog/dumb-phone-launcher-android">
+    <meta property="og:title" content="Dumb Phone Launcher for Android: Keep Your Smartphone, Lose the Noise">
+    <meta property="og:description" content="You do not need a second phone to get a quieter one. A dumb phone launcher keeps calls, maps and banking, and removes the icon grid that pulls you in.">
+    <meta property="og:image" content="https://www.keylauncher.app/assets/blog/vintage-keypad-phone.webp">
+    <meta property="article:published_time" content="2026-12-28T03:17:00Z">
+    <meta property="article:author" content="Loi Tran">
+    <meta property="article:section" content="Guides">
+    <meta property="article:tag" content="dumb-phone-launcher,dumbphone,android-launcher,digital-minimalism,t9-launcher">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dumb Phone Launcher for Android: Keep Your Smartphone, Lose the Noise">
+    <meta name="twitter:description" content="You do not need a second phone to get a quieter one. A dumb phone launcher keeps calls, maps and banking, and removes the icon grid that pulls you in.">
+    <meta name="twitter:image" content="https://www.keylauncher.app/assets/blog/vintage-keypad-phone.webp">
+
+    <link rel="icon" type="image/png" href="../../assets/logo_key_launcher.png">
+    <link rel="stylesheet" href="../../css/style.css?v=20261223-cro1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <!-- Schema.org Article & Breadcrumbs -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Dumb Phone Launcher for Android: Keep Your Smartphone, Lose the Noise",
+      "description": "A dumb phone launcher for Android gives you a calm, keypad-first home screen without new hardware. What to look for, and how to set it up.",
+      "image": "https://www.keylauncher.app/assets/blog/vintage-keypad-phone.webp",
+      "datePublished": "2026-12-28T03:17:00Z",
+      "dateModified": "2026-12-28T10:17:00+07:00",
+      "author": {
+        "@type": "Person",
+        "name": "Loi Tran",
+        "image": "https://www.keylauncher.app/assets/loi-tran.jpg",
+        "url": "https://www.keylauncher.app"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Key Launcher",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.keylauncher.app/assets/logo_key_launcher.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.keylauncher.app/blog/dumb-phone-launcher-android"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.keylauncher.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.keylauncher.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dumb Phone Launcher for Android",
+          "item": "https://www.keylauncher.app/blog/dumb-phone-launcher-android"
+        }
+      ]
+    }
+    </script>
+
+    <script>
+        const theme = localStorage.getItem('key-launcher-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+    </script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+</head>
+<body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-black transition-colors duration-300">
+<!-- SITE_NAVIGATION_START -->
+<header id="site-navigation" data-page-kind="blog" data-locale="en" class="sticky top-0 z-50 w-full border-b border-zinc-200 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <a href="/?lang=en" data-nav-home class="flex items-center gap-2.5 group shrink-0">
+            <img src="/assets/logo_key_launcher.png" alt="Key Launcher" width="32" height="32" class="w-8 h-8 rounded-lg transition-transform group-hover:scale-105">
+            <span class="font-display font-bold tracking-tight text-zinc-900 dark:text-white leading-none">Key Launcher</span>
+        </a>
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-5 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+            <a href="/?lang=en#features" data-nav-link="features" class="hover:text-zinc-900 dark:hover:text-white transition-colors"><span data-nav-label="features">Features</span></a>
+<a href="/?lang=en#compare" data-nav-link="compare" class="hover:text-zinc-900 dark:hover:text-white transition-colors"><span data-nav-label="compare">Compare</span></a>
+<a href="/?lang=en#pricing" data-nav-link="pricing" class="hover:text-zinc-900 dark:hover:text-white transition-colors"><span data-nav-label="pricing">Pricing</span></a>
+<a href="/blog" data-nav-link="blog" aria-current="page" class="hover:text-zinc-900 dark:hover:text-white transition-colors text-brand-600 dark:text-brand-400"><span data-nav-label="blog">Blog</span></a>
+            <details id="nav-more" class="site-nav-more relative group">
+                <summary class="flex items-center gap-1 py-2 cursor-pointer hover:text-zinc-900 dark:hover:text-white">
+                    <span data-nav-label="more">More</span>
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="absolute left-0 top-full w-48 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl py-2">
+                    <a href="/?lang=en#press" data-nav-link="press" class="block px-4 py-2 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"><span data-nav-label="press">Press</span></a>
+<a href="/?lang=en#testimonials" data-nav-link="testimonials" class="block px-4 py-2 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"><span data-nav-label="testimonials">Reviews</span></a>
+<a href="/?lang=en#faq" data-nav-link="faq" class="block px-4 py-2 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"><span data-nav-label="faq">FAQ</span></a>
+<a href="/activate?lang=en" data-nav-link="activate" class="block px-4 py-2 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"><span data-nav-label="activate">Activate license</span></a>
+                </div>
+            </details>
+            <a href="https://www.keylauncher.app/help" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors"><span data-nav-label="help">Help</span></a>
+        </nav>
+        <div class="flex items-center gap-2 sm:gap-3">
+            <label for="language-select" class="sr-only" data-nav-label="languageLabel">Language</label>
+            <select id="language-select" aria-label="Language" class="h-9 w-16 sm:w-28 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500/40"><option value="en" selected>English</option><option value="vi">Tiếng Việt</option></select>
+            <button id="theme-toggle" type="button" aria-label="Toggle Theme" class="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 cursor-pointer active:scale-95 transition-all duration-200">
+                <svg aria-hidden="true" class="hidden dark:block" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg aria-hidden="true" class="dark:hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+            </button>
+            <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" data-cta="nav_desktop" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex h-9 items-center justify-center px-4 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors font-display"><span data-nav-label="downloadText">Download Free</span></a>
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-4 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <div class="grid grid-cols-2 gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800"><a href="/?lang=en#features" data-nav-link="features" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="features">Features</span></a>
+<a href="/?lang=en#compare" data-nav-link="compare" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="compare">Compare</span></a>
+<a href="/?lang=en#pricing" data-nav-link="pricing" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="pricing">Pricing</span></a>
+<a href="/blog" data-nav-link="blog" aria-current="page" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 text-brand-600 dark:text-brand-400"><span data-nav-label="blog">Blog</span></a></div>
+        <div class="flex flex-col gap-1 py-3"><a href="/?lang=en#press" data-nav-link="press" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="press">Press</span></a>
+<a href="/?lang=en#testimonials" data-nav-link="testimonials" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="testimonials">Reviews</span></a>
+<a href="/?lang=en#faq" data-nav-link="faq" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="faq">FAQ</span></a>
+<a href="/activate?lang=en" data-nav-link="activate" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="activate">Activate license</span></a><a href="https://www.keylauncher.app/help" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900"><span data-nav-label="help">Help</span></a></div>
+        <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" data-cta="nav_mobile_menu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full px-4 py-2.5 rounded-lg bg-brand-500 text-black font-display font-bold text-sm"><span data-nav-label="downloadText">Download Free</span></a>
+    </nav>
+</header>
+
+<!-- SITE_NAVIGATION_END -->
+<main class="max-w-6xl mx-auto px-4 py-10 md:py-14 flex-1 w-full">
+        <nav class="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 mb-8" aria-label="Breadcrumb">
+            <a href="/" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Home</a>
+            <span>/</span>
+            <a href="/blog" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a>
+            <span>/</span>
+            <span class="text-zinc-900 dark:text-white font-medium truncate">Dumb Phone Launcher for Android</span>
+        </nav>
+        <div data-blog-article-grid class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div data-blog-article-column class="lg:col-span-8">
+                <!-- Article Header -->
+                <header class="mb-8">
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Dumbphone &amp; Guides</span>
+                <span class="text-xs text-zinc-400">•</span>
+                <span class="text-xs text-zinc-500 dark:text-zinc-400">6 min read</span>
+                <span class="text-xs text-zinc-400">•</span>
+                <time class="text-xs text-zinc-500 dark:text-zinc-400" datetime="2026-12-28">Published December 28, 2026</time>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl tracking-tight text-zinc-900 dark:text-white leading-[1.18] mb-6">Dumb Phone Launcher for Android: Keep Your Smartphone, Lose the Noise</h1>
+
+            <div class="flex items-center gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800/80 text-xs text-zinc-600 dark:text-zinc-400">
+                <img src="/assets/loi-tran.jpg" alt="Loi Tran" width="32" height="32" class="w-8 h-8 rounded-full object-cover shrink-0 border border-zinc-200 dark:border-zinc-700" decoding="async">
+                <div>
+                    <div class="font-semibold text-zinc-900 dark:text-white">Written by Loi Tran</div>
+                    <div>Indie developer · Creator of Key Launcher</div>
+                </div>
+            </div>
+        </header>
+                <figure class="blog-figure blog-cover">
+<img class="blog-photo" src="/assets/blog/vintage-keypad-phone.webp" alt="A vintage mobile phone with a T9 keypad on a dark background" width="1600" height="900" fetchpriority="high" decoding="async">
+<figcaption>Illustrative photo: <a href="https://www.pexels.com/photo/vintage-cell-phone-28266695/" target="_blank" rel="noopener noreferrer">Nic Wood / Pexels</a>.</figcaption>
+</figure>
+                <!-- Executive Summary Callout -->
+<div class="rounded-2xl border border-blue-500/30 bg-blue-500/5 dark:bg-blue-500/10 p-5 sm:p-6 mb-8 text-sm leading-relaxed">
+<div class="flex items-center gap-2 font-display font-bold text-blue-700 dark:text-blue-400 mb-2">
+<i class="ph-fill ph-hand-pointing text-blue-500 text-[18px]"></i>
+The Short Version
+</div>
+<p class="text-zinc-700 dark:text-zinc-300 mb-3">A dumb phone launcher for Android changes the home screen, not the phone. Calls, messages, maps, camera and banking stay. The wall of colorful icons goes.</p><p class="text-zinc-700 dark:text-zinc-300">Full disclosure: I make Key Launcher, the app used in the examples below. The free limits are stated plainly, and the checklist works for any launcher you pick.</p>
+</div>
+<!-- Article Content -->
+                <article class="prose dark:prose-invert max-w-none space-y-8 text-zinc-700 dark:text-zinc-300 text-base leading-relaxed">
+<p>A <strong>dumb phone launcher for Android</strong> is the middle path between a noisy smartphone and a separate dumb phone. You keep the phone you already own, with its camera, maps and banking apps. You replace only the home screen, so unlocking your phone stops feeling like walking into a casino. I build a launcher in this category, and this guide explains how the idea works, where it falls short, and how to set it up without making daily life harder.</p>
+<section id="what-is" class="space-y-4">
+<h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white tracking-tight">1. What Is a Dumb Phone Launcher?</h2>
+<p>A launcher is the app that draws your home screen and app drawer. A dumb phone launcher uses that control to remove temptation instead of adding features. The icon grid disappears. Badges and widgets stop competing for your eyes. Opening an app becomes a small, deliberate act instead of a reflex.</p>
+<p>That last part is the whole point. Most mindless phone use does not start with a decision. It starts with a bright icon you tap before you have thought about it. If the icon is not on screen, the session often never starts. You still open anything you truly need, you just have to name it first.</p>
+<p>In Key Launcher, the home screen is a T9 keypad, like an old Nokia phone. You tap the digits that match the first letters of an app name, and matching apps appear, usually within 2 to 3 taps. If you prefer exact letters, there is also a QWERTY keyboard. I explained the mechanics in my <a href="/blog/t9-launcher-android" class="text-brand-600 dark:text-brand-400 font-semibold">T9 launcher guide</a>.</p>
+</section>
+<section id="hardware" class="space-y-4">
+<h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white tracking-tight">2. Dumb Phone Launcher vs a Real Dumb Phone</h2>
+<p>A real dumb phone is the stronger commitment. The distracting apps are simply not there, and no setting can bring them back. For some people that hard wall is exactly right, and I will not pretend software beats it.</p>
+<p>The trade-off is daily friction. Banking, ride hailing, two-factor codes, school and work apps, a decent camera, maps with live traffic: a basic phone handles some of these poorly or not at all. Many people end up carrying two phones, which means the smartphone still comes along, just with extra steps.</p>
+<p>A launcher keeps one phone and one SIM, and the change is reversible in a minute. That makes it a good first experiment. If a calmer home screen is enough, you saved the cost of new hardware. If it is not enough, you learned something real about your habits before spending money. I compared the hardware route in my <a href="/blog/best-minimalist-phone-alternative" class="text-brand-600 dark:text-brand-400 font-semibold">minimalist phone alternative guide</a>.</p>
+</section>
+<section id="look-for" class="space-y-4">
+<h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white tracking-tight">3. What to Look For in a Dumb Phone Launcher</h2>
+<p>Not every minimalist launcher is a dumb phone launcher. A short text list looks calm, but if every app name sits on screen all day, the menu of temptations is still there, just in a nicer font. My checklist is simple:</p>
+<ul class="list-disc pl-5 space-y-1 text-zinc-600 dark:text-zinc-400">
+<li><strong>No icon grid on the home screen.</strong> Opening an app should start with intent, not browsing.</li>
+<li><strong>Fast when you mean it.</strong> Calls, messages and maps must stay quick, or you will uninstall within a week.</li>
+<li><strong>A way to hide or lock autopilot apps.</strong> Out of sight works better than willpower.</li>
+<li><strong>Honest limits and no ads.</strong> A calm home screen with banner ads is not calm.</li>
+<li><strong>Offline and private by design.</strong> Your home screen sees every app you open. It should not phone home.</li>
+</ul>
+<p>Key Launcher is free and ad-free, and the core T9 and QWERTY search works offline. Those are design choices I made on purpose, because a focus tool that tracks you or interrupts you is working against itself.</p>
+</section>
+<section id="setup" class="space-y-4">
+<h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white tracking-tight">4. A Simple Setup That Sticks</h2>
+<p>Do not rebuild your whole phone in one evening. That is how people bounce back to the old setup by Friday. This order works better:</p>
+<ul class="list-disc pl-5 space-y-1 text-zinc-600 dark:text-zinc-400">
+<li><strong>Step 1:</strong> Install the launcher and set it as your default home app. Live with the keypad for a day before changing anything else.</li>
+<li><strong>Step 2:</strong> Turn off notifications for every app that does not need a human reply. The launcher calms the screen, notifications calm the pocket.</li>
+<li><strong>Step 3:</strong> Hide the apps you open on autopilot. In Key Launcher, hidden apps leave the drawer until you go looking in Settings. The free plan allows 10 hidden apps.</li>
+<li><strong>Step 4:</strong> Put your worst app behind a passcode in Private Vault, or set a daily time limit on it. The free plan includes 1 Private Vault app and a daily limit on 1 app.</li>
+<li><strong>Step 5:</strong> After a week, check your screen time report. Keep what helped, loosen what annoyed you.</li>
+</ul>
+<p>For the full version of this process, including grayscale and notification rules, see my <a href="/blog/turn-android-into-dumb-phone" class="text-brand-600 dark:text-brand-400 font-semibold">guide to turning Android into a dumb phone</a>.</p>
+</section>
+<section id="limits" class="space-y-4">
+<h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white tracking-tight">5. The Honest Limits of a Launcher</h2>
+<p>A launcher cannot delete the internet from your phone. The browser is still there. A determined thumb can still reach any app in seconds, and I think you should hear that from the person selling the alternative. What a dumb phone launcher removes is the accidental session, the one that starts from a badge or a bright icon. For many people, that is most of the problem.</p>
+<p>It also cannot fix notifications by itself, and it cannot make a bad app good. If one app keeps pulling you back even when hidden and limited, the honest next step is deleting that app or, yes, trying real dumb phone hardware. Software friction is a tool, not a promise.</p>
+</section>
+<section id="free-vs-pro" class="space-y-4">
+<h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white tracking-tight">6. What Is Free and What Is Pro</h2>
+<p>I make Key Launcher, so here is the split in plain words. The core T9 and QWERTY search is free and ad-free. The free plan includes 3 Super Shortcuts, 1 Private Vault app, 10 hidden apps, and a daily time limit on 1 app. That is enough to run the setup above without paying.</p>
+<p>Pro removes those caps and unlocks Super Focus, a full-screen focus mode with a Pomodoro timer and app blocking, for work blocks where even a calm home screen is too much phone. New installs normally get a 14-day trial of Pro, followed by 7 days of grace, and Pro is a yearly plan or a one-time lifetime purchase. Check the app for your exact trial and regional price before you decide.</p>
+<p>If you want to see the keypad before installing anything, the <a href="/" class="text-brand-600 dark:text-brand-400 font-semibold">Key Launcher homepage</a> shows it in action. If a quieter phone sounds right, you can <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 font-semibold">get Key Launcher free on Google Play</a> and try the keypad for one honest week.</p>
+</section>
+</article>
+                <!-- Author Bio Section -->
+                <div class="mt-12 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 flex items-center gap-4">
+                    <img src="/assets/loi-tran.jpg" alt="Loi Tran" width="48" height="48" class="w-12 h-12 rounded-full object-cover shrink-0 border border-zinc-200 dark:border-zinc-700" decoding="async">
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-zinc-900 dark:text-white">Loi Tran</h4>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                            I’m Loi Tran, the indie developer behind Key Launcher. I write about home screen design, T9 navigation, and practical ways to make your phone less distracting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column / Sticky Sidebar (4 cols) -->
+            <aside class="hidden lg:block lg:col-span-4 sticky top-24 space-y-6">
+                <!-- Table of Contents Widget -->
+                <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 shadow-sm">
+                    <h3 class="font-display font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
+                        <i class="ph-bold ph-list-bullets text-brand-500 text-[14px]"></i>
+                        <span>On This Page</span>
+                    </h3>
+                    <nav class="space-y-2 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
+<a href="#what-is" class="block hover:text-zinc-900 dark:hover:text-white hover:translate-x-1 transition-all">1. What Is a Dumb Phone Launcher?</a>
+<a href="#hardware" class="block hover:text-zinc-900 dark:hover:text-white hover:translate-x-1 transition-all">2. Launcher vs a Real Dumb Phone</a>
+<a href="#look-for" class="block hover:text-zinc-900 dark:hover:text-white hover:translate-x-1 transition-all">3. What to Look For</a>
+<a href="#setup" class="block hover:text-zinc-900 dark:hover:text-white hover:translate-x-1 transition-all">4. A Simple Setup That Sticks</a>
+<a href="#limits" class="block hover:text-zinc-900 dark:hover:text-white hover:translate-x-1 transition-all">5. The Honest Limits</a>
+<a href="#free-vs-pro" class="block hover:text-zinc-900 dark:hover:text-white hover:translate-x-1 transition-all">6. Free vs Pro</a>
+</nav>
+                </div>
+
+                <!-- Quick Try Card -->
+                <div class="blog-try-card rounded-2xl border border-brand-500/30 p-5">
+                    <div class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-bold mb-1">TWO TAPS. LAUNCH APPS.</div>
+                    <h4 class="font-display font-bold text-base mb-2">Try the Keypad Homescreen</h4>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">The fastest, zero-distraction T9 home screen for Android. Free, offline, no ads.</p>
+                    <div class="space-y-2">
+                        <a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" target="_blank" rel="noopener noreferrer" class="google-play-badge"><img src="/assets/google_play_badge.png" alt="Get it on Google Play" width="3840" height="1138" loading="lazy" decoding="async"></a>
+                        <a href="/#features" class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-display font-semibold text-xs hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors"><i class="ph-bold ph-sparkle text-amber-500"></i> Explore All Features</a>
+                    </div>
+                </div>
+
+                <!-- Fast Facts Widget -->
+                <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 text-xs space-y-2.5">
+                    <div class="font-display font-bold text-zinc-900 dark:text-white uppercase tracking-wider text-[11px] mb-2">
+                        At A Glance
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b border-zinc-100 dark:border-zinc-800/80">
+                        <span class="text-zinc-500 dark:text-zinc-400">Launch Speed</span>
+                        <span class="font-mono font-bold text-emerald-500">&lt; 200 ms</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b border-zinc-100 dark:border-zinc-800/80">
+                        <span class="text-zinc-500 dark:text-zinc-400">Privacy</span>
+                        <span class="font-mono font-bold text-emerald-500">100% Offline</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b border-zinc-100 dark:border-zinc-800/80">
+                        <span class="text-zinc-500 dark:text-zinc-400">Lifetime</span>
+                        <span class="font-mono font-bold text-zinc-900 dark:text-white"><a href="https://play.google.com/store/apps/details?id=com.loitran.minimalt9launcher.free" target="_blank" rel="noopener noreferrer" data-blog-price="lifetime">See price in app</a></span>
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-500 dark:text-zinc-400">Ad-Free</span>
+                        <span class="font-mono font-bold text-emerald-500">Zero Ads Forever</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+        <!-- Related Articles -->
+        <section class="mt-16 pt-10 border-t border-zinc-200 dark:border-zinc-800/80">
+            <h4 class="font-display font-bold text-sm uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-6">
+                Related Reading
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<a href="/blog/turn-android-into-dumb-phone" class="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900/40 transition-colors group">
+<div class="text-[11px] font-mono text-zinc-400 uppercase mb-1">Guides</div>
+<div class="font-display font-bold text-sm text-zinc-900 dark:text-white group-hover:text-brand-500 transition-colors">How to Turn Any Android Phone into a Minimalist Dumb Phone →</div>
+</a>
+<a href="/blog/t9-launcher-android" class="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900/40 transition-colors group">
+<div class="text-[11px] font-mono text-zinc-400 uppercase mb-1">T9 &amp; Speed</div>
+<div class="font-display font-bold text-sm text-zinc-900 dark:text-white group-hover:text-brand-500 transition-colors">T9 Launcher for Android: Open Any App in 2 to 3 Taps →</div>
+</a>
+<a href="/blog/best-minimalist-phone-alternative" class="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900/40 transition-colors group">
+<div class="text-[11px] font-mono text-zinc-400 uppercase mb-1">Comparisons</div>
+<div class="font-display font-bold text-sm text-zinc-900 dark:text-white group-hover:text-brand-500 transition-colors">Best Minimalist Phone Alternative: Why Key Launcher Offers More for Less →</div>
+</a>
+                        </div>
+        </section>
+    </main>
+<footer class="border-t border-zinc-200 dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-950 py-12 text-xs text-zinc-500 transition-colors duration-300 mt-14">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left gap-1">
+                <div class="flex items-center gap-2">
+                    <span class="font-display font-bold text-zinc-900 dark:text-white tracking-tight">Key Launcher</span>
+                </div>
+                <p class="mt-1 text-[11px] text-zinc-400 dark:text-zinc-600">© 2026 <a href="https://lousifytech.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-700 dark:hover:text-zinc-300 underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-2 transition-colors">Lousify Tech</a>. All rights reserved.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-5 sm:gap-6 font-medium">
+                <a href="/" class="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Home</a>
+                <a href="/blog" class="text-brand-500 dark:text-brand-400 font-semibold transition-colors">Blog</a>
+
+                <a href="https://www.keylauncher.app/help" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Help</a>
+                <a href="/tos" class="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Terms of Service</a>
+                <a href="/privacy-policy" class="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+<script src="/blog/pricing.js" defer></script>
+
+<script src="/navigation.js?v=20261223-cro1" defer></script>
+</body>
+</html>
