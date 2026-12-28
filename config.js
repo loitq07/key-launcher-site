@@ -284,7 +284,7 @@ const KEY_LAUNCHER_CONTENT = {
                     { name: "T9 & QWERTY search with Swipe Typing (Beta)", included: true },
                     { name: "8 pinned items, 3 widgets per Widget Center & 2 Stack widgets", included: true },
                     { name: "3 Super Shortcuts", included: true },
-                    { name: "1 Private Vault item & 1 App Limit", included: true },
+                    { name: "3 Private Vault items & 1 App Limit", included: true },
                     { name: "14-day trial of all Pro features for new installs", included: true },
                     { name: "Notification Dots, Quick Actions & Home swipe gestures", included: true }
                 ]
@@ -362,7 +362,7 @@ const KEY_LAUNCHER_CONTENT = {
                 {
                     nameEn: "Private Vault",
                     features: [
-                        { nameEn: "Private Vault", free: "1 item", pro: "Unlimited" },
+                        { nameEn: "Private Vault", free: "3 items", pro: "Unlimited" },
                         { nameEn: "Additional Private Vaults", free: "In-app trial", pro: "✅" }
                     ]
                 },
@@ -596,7 +596,7 @@ const KEY_LAUNCHER_CONTENT = {
             { question: "Can I try the PRO features before purchasing?", answer: "Yes. New installs normally get a 14-day trial of all Pro features, followed by 7 days of grace. Existing installations may keep earlier trial terms. Liquid Glass has a separate 14-day trial from first activation, then requires Pro with no grace period. Pro is available as a yearly subscription or a lifetime purchase." },
             { question: "How do I switch between T9 and QWERTY?", answer: "Open Settings → Keyboard → Keyboard type. Choose T9 or QWERTY; QWERTY also offers Standard, BlackBerry, QWERTZ and AZERTY layouts. Both use the same app search engine." },
             { question: "Is Swipe Typing ready to use?", answer: "Swipe Typing is available in Beta on T9 and QWERTY. Glide across the keys to search; accuracy depends on the selected input language and query. You can continue using ordinary taps whenever you prefer." },
-            { question: "How do Multiple Private Vaults work?", answer: "Create separate vaults for apps, contacts and shortcuts, each with its own passcode. Free includes one vault item; additional vaults and unlimited items are available with Pro or the in-app trial. Vaults hide items inside the launcher; they do not encrypt another app’s data or create a separate Android profile." },
+            { question: "How do Multiple Private Vaults work?", answer: "Create separate vaults for apps, contacts and shortcuts, each with its own passcode. Free includes 3 items in one vault; additional vaults and unlimited items are available with Pro or the in-app trial. Vaults hide items inside the launcher; they do not encrypt another app’s data or create a separate Android profile." },
             { question: "What is the difference between Widget Center and Widget Stack?", answer: "Widget Center is a dedicated panel for arranging widgets: Free includes 3 per Center. Widget Stack lets you swipe between widgets in the Home or Notification Center area: Free includes 2, with up to 4 on Pro or during the trial." },
             { question: "Which features need an internet connection?", answer: "Local app and contact search works without a connection. Web suggestions, RSS, online weather, lyrics lookup and online reader tools need network access. Analytics, crash reporting and purchase services also use the network; see the Privacy Policy for details." }
         ]
